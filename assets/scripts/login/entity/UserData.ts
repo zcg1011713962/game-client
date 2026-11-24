@@ -152,12 +152,14 @@ export default class UserData {
     /**
      * 更新房卡
      */
+    /* removed room-card asset updater
     static updateRoomCard(roomCard: number) {
         const user = this.get();
         if (!user) return;
         user.roomCard = roomCard;
         this.save(user);
     }
+    */
 
     /**
      * 更新昵称

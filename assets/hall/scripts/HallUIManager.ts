@@ -1,52 +1,31 @@
 import HallRes from "./HallRes";
-import RoomSelectPopup, { RoomCardType } from "./room/RoomSelectPopup";
-import WsClient from "../../paijiu/scripts/pj/net/WsClient";
+import WsClient from "../../scripts/net/WsClient";
 import UserData from "../../scripts/login/entity/UserData";
 import Config from "../../scripts/config/Config";
-import { Cmd } from "../../paijiu/scripts/pj/enum/Cmd";
 import ShopRes from "../../recharge/scripts/ShopRes";
 import Http from "../../scripts/util/Http";
 import { ServerMsg } from "../../scripts/login/entity/ServerMsg";
 import ToastManager from "../../scripts/common/ToastManager";
 import HallTopBar from "./top/HallTopBar";
 import UIZOrder from "../../scripts/common/ui/UIZOrder";
-import { ShareRoomUtil } from "../../scripts/util/SceneUtil";
 import MailPopup from "./mail/MailPopup";
 import HallMainManager from "./HallMainManager";
-import MatchPopup from "./match/MatchPopup";
-import GomokuTable from "../../gomoku/scripts/GomokuTable";
-import GameNet from "../../scripts/net/GameNet";
-import { GameCode } from "../../scripts/net/GameCode";
-import { GomokuCmd } from "../../gomoku/scripts/net/GomokuCmd";
-import { HallGameCardData } from "./HallGameCard";
 
 const {ccclass} = cc._decorator;
 
 @ccclass
 export default class HallUIManager extends cc.Component {
-    private roomSelectPanelPrefabNode!: cc.Node;
-    public joinRoomPanelPrefabNode!: cc.Node;
-    public createRoomPopupPrefabNode!: cc.Node;
-    public recordPopupNode!: cc.Node;
-    public hallRecordPopupNode!: cc.Node;
     public mailPopupNode!: cc.Node;
-    public matchPopupNode!: cc.Node;
    
     
     private topBar!: cc.Node;
     private bottomBar!: cc.Node;
     private hallMain!: cc.Node;
-    public joinRoomPanelNode!: cc.Node;
-    public createRoomPopupNode!:cc.Node;
-    public roomSelectPanelNode: cc.Node | null = null;
     public canvas!: cc.Node;
     private rechargeNode: cc.Node | null = null;
     private rechargeLoading: boolean = false;
-    private gomokuNode: cc.Node | null = null;
     private destroyed: boolean = false;
     private isPlayingBgm: boolean = false;
-    private isMatching: boolean = false;
-    private gomokuMatchPopup: cc.Node = null;
     private static _instance: HallUIManager = null;
     
     public static get instance(): HallUIManager {
@@ -57,15 +36,14 @@ export default class HallUIManager extends cc.Component {
         this.canvas = this.node;
         this.topBar = this.node.getChildByName("TopBar");
         this.hallMain = this.node.getChildByName("HallMain");
-        this.joinRoomPanelNode = this.node.getChildByName("JoinRoomPanel");
-        this.createRoomPopupNode = this.node.getChildByName("CreateRoomPopupPanel");
-        this.roomSelectPanelNode = this.node.getChildByName("RoomSelectPanel");
+        ["JoinRoomPanel", "CreateRoomPopupPanel", "RoomSelectPanel", "MatchPopup"].forEach(name => {
+            const legacyNode = this.node.getChildByName(name);
+            if (legacyNode) legacyNode.active = false;
+        });
       
         this.initBottomBar();
         // 保存单例引用
         HallUIManager._instance = this;
-        GameNet.on(GomokuCmd.MATCH_RESULT, this.onGomokuMatchResult, this);
-        GameNet.on(GomokuCmd.START, this.onGomokuStart, this);
         this.init();
     }
 
@@ -87,12 +65,6 @@ export default class HallUIManager extends cc.Component {
             return;
         }
 
-        const sharedInvite = ShareRoomUtil.peekPendingInvite();
-        if (sharedInvite) {
-            WsClient.instance.send(Cmd.ENTER_ROOM, { invite: sharedInvite });
-        } else {
-            WsClient.instance.send(Cmd.ROOM_INFO, "")
-        }
         console.log("连接socket耗时:", Date.now() - t2, "ms");
     }
 
@@ -144,7 +116,7 @@ export default class HallUIManager extends cc.Component {
         if (!manager) {
             manager = this.hallMain.addComponent(HallMainManager);
         }
-        manager.init(game => this.startMatchWithPopup(game));
+        manager.init();
     }
 
     private initBottomBar(): void {
@@ -163,6 +135,7 @@ export default class HallUIManager extends cc.Component {
         this.bottomBar.parent = this.node;
     }
 
+    /* room management removed; legacy methods disabled
     private async initSelectPanelPrefabNode(){
         if (this.roomSelectPanelPrefabNode) {
             return;
@@ -229,6 +202,8 @@ export default class HallUIManager extends cc.Component {
 
  
 
+    }
+    */
     public async showShop(){
         const isAlive = () => !this.destroyed && cc.isValid(this.node, true) && cc.isValid(this.canvas, true);
         if (!isAlive() || this.rechargeLoading) return;
@@ -284,7 +259,8 @@ export default class HallUIManager extends cc.Component {
         console.log("播放大厅背景音乐");
     }
 
-    public onClickCard(roomCardType: RoomCardType, req?: any) {
+    /* room actions removed
+    public onClickCard(roomCardType: any, req?: any) {
         const data = JSON.stringify(req || {});
         console.log("进房", roomCardType, data)
         if(roomCardType === RoomCardType.MATCH){
@@ -297,6 +273,8 @@ export default class HallUIManager extends cc.Component {
     }
 
 
+    }
+    */
     public buyProduct(productId: number) {
 
     const token = UserData.get()?.token || "";
@@ -323,7 +301,6 @@ export default class HallUIManager extends cc.Component {
 
             const data = res.data;
             UserData.updateGold(data.gold);
-            UserData.updateRoomCard(data.roomCard);
             ToastManager.show("购买成功", true);
 
             try{
@@ -346,63 +323,8 @@ export default class HallUIManager extends cc.Component {
         }
     }
 
-    public async showRecord(parent: cc.Node, _roomId :number | null) {
-        const valid = () => !this.destroyed && cc.isValid(this.node) && cc.isValid(parent);
-        let recordPopupPrefab = HallRes.instance.hallRecordPopupPrefab;
-
-        if (!recordPopupPrefab) {
-            recordPopupPrefab = await HallRes.instance.loadPrefab("prefabs/HallRecordPopup");
-            if (!valid()) {
-                return;
-            }
-
-            HallRes.instance.hallRecordPopupPrefab = recordPopupPrefab;
-        }
-
-        if (!HallRes.instance.hallRecordItemPrefab) {
-            HallRes.instance.hallRecordItemPrefab = await HallRes.instance.loadPrefab("prefabs/HallRecordItem");
-            if (!valid()) {
-                return;
-            }
-        }
-
-        if (Object.keys(HallRes.instance.recordImgMap).length === 0) {
-            await HallRes.instance.loadRecordImg();
-            if (!valid()) {
-                return;
-            }
-        }
-
-        let popupNode = this.hallRecordPopupNode;
-        if (!popupNode) {
-            if (!valid()) {
-                return;
-            }
-
-            popupNode = cc.instantiate(recordPopupPrefab);
-            parent.addChild(popupNode);
-            this.hallRecordPopupNode = popupNode;
-        } else {
-            popupNode.active = true;
-        }
-
-        this.recordPopupNode = popupNode;
-        const recordPopup = popupNode.getComponent("HallRecordPopup") as any;
-        if (recordPopup && cc.isValid(popupNode)) {
-            recordPopup.loadFirstPage(null);
-        }
-    }
-
+    /* matching removed; legacy methods disabled
     public async startMatchWithPopup(game?: HallGameCardData): Promise<void> {
-        if (game && game.id === 2) {
-            if (this.isMatching) return;
-            this.isMatching = true;
-            await this.showMatchPopup(this.canvas);
-            this.gomokuMatchPopup = this.matchPopupNode;
-            GameNet.send(GameCode.GOMOKU, GomokuCmd.MATCH);
-            return;
-        }
-
         if (this.isMatching) {
             return;
         }
@@ -418,48 +340,6 @@ export default class HallUIManager extends cc.Component {
         }
 
         // Matching is temporarily paused while the popup visual is being adjusted.
-    }
-
-    private onGomokuMatchResult(data: any): void {
-        if (data && data.started) this.onGomokuStart(data);
-    }
-
-    private onGomokuStart(data: any): void {
-        this.isMatching = false;
-        if (this.gomokuMatchPopup && cc.isValid(this.gomokuMatchPopup)) {
-            this.gomokuMatchPopup.active = false;
-            this.gomokuMatchPopup = null;
-        }
-        this.showGomokuPreview(data);
-    }
-
-    private async showGomokuPreview(state?: any): Promise<void> {
-        if (this.gomokuNode && cc.isValid(this.gomokuNode)) {
-            this.gomokuNode.active = true;
-            this.gomokuNode.setSiblingIndex(this.canvas.childrenCount - 1);
-            const table = this.gomokuNode.getComponent(GomokuTable);
-            if (table && state) table.applyServerState(state);
-            return;
-        }
-
-        try {
-            const bundle = await new Promise<cc.AssetManager.Bundle>((resolve, reject) => {
-                cc.assetManager.loadBundle("gomoku", (error, loadedBundle) => error ? reject(error) : resolve(loadedBundle));
-            });
-            const prefab = await new Promise<cc.Prefab>((resolve, reject) => {
-                bundle.load("prefabs/GomokuTable", cc.Prefab, (error, loadedPrefab: cc.Prefab) => error ? reject(error) : resolve(loadedPrefab));
-            });
-            if (this.destroyed || !cc.isValid(this.canvas)) return;
-            this.gomokuNode = cc.instantiate(prefab);
-            this.gomokuNode.setPosition(0, 0);
-            this.gomokuNode.zIndex = UIZOrder.POPUP;
-            this.canvas.addChild(this.gomokuNode);
-            const table = this.gomokuNode.getComponent(GomokuTable) || this.gomokuNode.addComponent(GomokuTable);
-            if (state) table.applyServerState(state);
-        } catch (error) {
-            cc.error("Open Gomoku preview failed", error);
-            ToastManager.show("Open Gomoku preview failed");
-        }
     }
 
     public async showMatchPopup(parent: cc.Node): Promise<void> {
@@ -512,12 +392,8 @@ export default class HallUIManager extends cc.Component {
         this.isMatching = false;
     }
     
-    public hideRecord(){
-        if (this.recordPopupNode) {
-            this.recordPopupNode.active = false;
-        }
     }
-
+    */
     public async showMail(parent: cc.Node) {
         const valid = () => !this.destroyed && cc.isValid(this.node) && cc.isValid(parent);
 
@@ -573,8 +449,6 @@ export default class HallUIManager extends cc.Component {
         }
 
         this.destroyed = true;
-        GameNet.off(GomokuCmd.MATCH_RESULT, this.onGomokuMatchResult, this);
-        GameNet.off(GomokuCmd.START, this.onGomokuStart, this);
 
         cc.audioEngine.stopMusic();
 

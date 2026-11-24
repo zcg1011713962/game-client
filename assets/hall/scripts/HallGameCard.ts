@@ -1,5 +1,6 @@
 import HallRes from "./HallRes";
 import ToastManager from "../../scripts/common/ToastManager";
+import I18n from "../../scripts/i18n/I18n";
 
 const { ccclass } = cc._decorator;
 
@@ -34,19 +35,19 @@ export default class HallGameCard extends cc.Component {
     }
 
     private setupLayout(): void {
-        this.ensureSize(this.node, 250, 560);
-        this.ensureNodeSize("Bg", 250, 560);
-        this.ensureNodeSize("Cover", 230, 300);
-        this.ensureNodeSize("Tag", 76, 42);
-        this.ensureNodeSize("BtnStart", 178, 66);
-        this.ensureNodeSize("ComingSoonMask", 250, 560);
+        this.ensureSize(this.node, 300, 330);
+        this.ensureNodeSize("Background", 300, 330);
+        this.ensureNodeSize("CoverImage", 300, 225);
+        this.ensureNodeSize("TagLabel", 86, 44);
+        this.ensureNodeSize("NameArea/FavoriteButton", 58, 58);
+        this.ensureNodeSize("ComingSoonMask", 300, 330);
 
-        this.setPositionIfZero("Cover", 0, 115);
-        this.setPositionIfZero("Tag", -78, 248);
-        this.setPositionIfZero("TitleLabel", 0, -92);
+        this.setPositionIfZero("CoverImage", 0, 40);
+        this.setPositionIfZero("TagLabel", -100, 150);
+        this.setPositionIfZero("NameArea/NameLabel", -15, 0);
         this.setPositionIfZero("DescLabel", 0, -135);
         this.setPositionIfZero("OnlineGroup", 0, -178);
-        this.setPositionIfZero("BtnStart", 0, -245);
+        this.setPositionIfZero("NameArea/FavoriteButton", 112, 0);
         this.setPositionIfZero("ComingSoonMask", 0, 0);
 
         const onlineGroup = this.node.getChildByName("OnlineGroup");
@@ -63,18 +64,68 @@ export default class HallGameCard extends cc.Component {
 
     private refreshView(): void {
         const imgMap = HallRes.instance.centerImgMap;
-        this.setSprite("Bg", this.data.bgAsset || (this.data.enabled ? "hall_game_card_bg" : "hall_game_card_disabled_bg"), imgMap);
-        this.setSprite("Cover", this.data.cover, imgMap);
-        this.setSprite("Tag", this.data.tag === "hot" ? "hall_tag_hot" : this.data.tag === "new" ? "hall_tag_new" : "", imgMap);
+        const isRoyalSlots = this.data.cover === "royal_slots_cover" || this.data.cover === "royal_slots_cover_clean";
+        ["Background"].forEach(path => {
+            const node = this.findNode(path);
+            if (node) node.active = !isRoyalSlots;
+        });
+        this.setSprite("Background", this.data.bgAsset || "", imgMap);
+        this.setSprite("CoverImage", this.data.cover, imgMap);
+        const coverNode = this.findNode("CoverImage");
+        if (coverNode) coverNode.zIndex = 0;
+        const frameNode = this.findNode("Frame");
+        if (frameNode) frameNode.zIndex = 10;
+        this.setSprite("TagLabel", this.data.tag === "hot" ? "hall_tag_hot" : this.data.tag === "new" ? "hall_tag_new" : "", imgMap);
         this.setSprite("OnlineGroup/Dot", "hall_online_dot", imgMap);
-        this.setSprite("BtnStart", this.data.enabled ? (this.data.buttonAsset || "hall_btn_start_small") : "", imgMap);
-        this.setSprite("ComingSoonMask", this.data.enabled ? "" : "hall_game_card_disabled_bg", imgMap);
+        const nameAreaNode = this.findNode("NameArea");
+        const nameBackgroundNode = this.findNode("NameArea/NameBackground");
+        if (nameAreaNode) {
+            nameAreaNode.active = true;
+            nameAreaNode.zIndex = -10;
+        }
+        if (nameBackgroundNode) {
+            nameBackgroundNode.active = true;
+            nameBackgroundNode.zIndex = 0;
+        }
+        this.setSprite("NameArea/NameBackground", "game_card_name_background_clean", imgMap);
+        this.setSprite("NameArea/FavoriteButton", this.data.enabled ? (this.data.buttonAsset || "hall_btn_start_small") : "", imgMap);
+        const tagNode = this.findNode("TagLabel");
+        if (tagNode) tagNode.zIndex = 30;
+        this.setSprite("ComingSoonMask", "", imgMap);
+        if (isRoyalSlots) {
+            ["Background"].forEach(path => {
+                const node = this.findNode(path);
+                if (node) node.active = false;
+            });
+            const nameBackground = this.findNode("NameBackground");
+            if (nameBackground) nameBackground.active = true;
+        }
 
-        this.setLabel("TitleLabel", this.data.title, new cc.Color(255, 245, 220));
-        this.setLabel("DescLabel", this.data.desc, new cc.Color(210, 220, 245));
+        const nameArea = this.findNode("NameArea");
+        const nameLabel = this.findNode("NameArea/NameLabel");
+        if (nameArea) nameArea.active = true;
+        if (nameLabel) {
+            nameLabel.active = true;
+            nameLabel.zIndex = 1;
+        }
+        const favoriteButton = this.findNode("NameArea/FavoriteButton");
+        if (favoriteButton) favoriteButton.zIndex = 2;
+        const title = this.data.title || this.data.gameCode || I18n.t("hall.slots");
+        this.setLabel("NameArea/NameLabel", title === "Slots" ? I18n.t("hall.slots") : title, new cc.Color(255, 245, 220));
+        cc.log("[HallGameCard] bind", {
+            gameId: this.data.id,
+            gameCode: this.data.gameCode,
+            title,
+            nameArea: !!nameArea,
+            nameLabel: !!nameLabel,
+            labelText: nameLabel && nameLabel.getComponent(cc.Label) ? nameLabel.getComponent(cc.Label).string : null,
+            nameBackground: !!this.findNode("NameArea/NameBackground"),
+        });
+        this.setLabel("DescLabel", this.data.desc === "Coming soon" ? I18n.t("hall.comingSoon") : this.data.desc, new cc.Color(210, 220, 245));
         this.setLabel("OnlineGroup/OnlineLabel", this.data.online, new cc.Color(220, 235, 230));
+        this.node.getComponentsInChildren(cc.Label).forEach(label => I18n.fitLabel(label));
 
-        const tag = this.node.getChildByName("Tag");
+        const tag = this.node.getChildByName("TagLabel");
         if (tag) {
             tag.active = !!this.data.tag;
         }
@@ -90,7 +141,8 @@ export default class HallGameCard extends cc.Component {
         this.node.targetOff(this);
         this.node.on(cc.Node.EventType.TOUCH_END, this.onTouchEnd, this);
 
-        const btn = this.node.getChildByName("BtnStart");
+        const area = this.node.getChildByName("NameArea");
+        const btn = area && area.getChildByName("FavoriteButton");
         if (btn) {
             btn.targetOff(this);
             btn.on(cc.Node.EventType.TOUCH_END, this.onTouchEnd, this);
@@ -183,7 +235,8 @@ export default class HallGameCard extends cc.Component {
     protected onDestroy(): void {
         this.node.targetOff(this);
 
-        const btn = this.node.getChildByName("BtnStart");
+        const area = this.node.getChildByName("NameArea");
+        const btn = area && area.getChildByName("FavoriteButton");
         if (btn) {
             btn.targetOff(this);
         }

@@ -1,5 +1,3 @@
-import Config from "../config/Config";
-
 export class SceneData {
 
     private static _data: any = null;
@@ -28,11 +26,6 @@ export class ShareRoomUtil {
         }
 
         const encodedInvite = encodeURIComponent(inviteCode || "");
-        if (Config.SHARE_URL) {
-            const separator = Config.SHARE_URL.indexOf("?") >= 0 ? "&" : "?";
-            return `${Config.SHARE_URL}${separator}${this.QUERY_INVITE_CODE}=${encodedInvite}`;
-        }
-
         const win = typeof window !== "undefined" ? window : null;
         if (!win || !win.location) {
             return `${this.QUERY_INVITE_CODE}=${encodedInvite}`;
@@ -205,9 +198,7 @@ export class ShareRoomUtil {
 export class SceneUtil {
 
     static async preloadScene(scene: string): Promise<void> {
-        if (scene === "game_1") {
-            await this.preloadBundleScene("paijiu", "scene/game_1");
-        } else if (scene === "hall") {
+        if (scene === "hall") {
             await this.preloadNormalScene("hall");
         } else if (scene === "login") {
             await this.preloadNormalScene("login");
@@ -217,9 +208,7 @@ export class SceneUtil {
     static async loadScene(scene: string, data?: any): Promise<void> {
         SceneData.setData(data);
         const t = Date.now();
-        if (scene === "game_1") {
-            await this.loadBundleScene("paijiu", "scene/game_1");
-        }else if(scene === "hall"){
+        if(scene === "hall"){
             await this.loadNormalScene("hall");
         }else if (scene === "login") {
             await this.loadNormalScene("login");

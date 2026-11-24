@@ -8,26 +8,15 @@ export default class HallRes {
     public hallBgmAudio: cc.AudioClip = null;
     public hallClickAudio: cc.AudioClip = null;
     public bannerSpriteFrame: cc.SpriteFrame = null;
-    public roomSelectPanelPrefab: cc.Prefab = null;
-    public joinRoomPanelPrefab: cc.Prefab = null;
     public topBarPrefab: cc.Prefab = null;
     public bottomBarPrefab: cc.Prefab = null;
     public hallGameCardPrefab: cc.Prefab = null;
-    public matchPopupPrefab: cc.Prefab = null;
-    public createRoomPopupPrefab: cc.Prefab = null;
-    public hallRecordPopupPrefab!: cc.Prefab;
-    public hallRecordItemPrefab!: cc.Prefab;
-    public hallRecordDetailPopupPrefab!: cc.Prefab;
-    public hallRecordDetailItemPrefab!: cc.Prefab;
     public mailPopupPrefab!: cc.Prefab;
     public mailItemPrefab!: cc.Prefab;
     public mailDetailPopupPrefab!: cc.Prefab;
 
     public topImgMap: { [key: string]: cc.SpriteFrame } = {};
     public centerImgMap: { [key: string]: cc.SpriteFrame } = {};
-    public matchImgMap: { [key: string]: cc.SpriteFrame } = {};
-    public recordImgMap: { [key: string]: cc.SpriteFrame } = {};
-    public recordDetailImgMap: { [key: string]: cc.SpriteFrame } = {};
     public mailImgMap: { [key: string]: cc.SpriteFrame } = {};
 
     public static get instance(): HallRes {
@@ -66,14 +55,6 @@ export default class HallRes {
             Promise.all([
                 this.loadHallBgmAudio(),
                 this.loadHallClickAudio(),
-                this.loadRoomSelectPanelPrefabs(),
-                this.joinRoomPanelPrefabs(),
-                this.createRoomPopupPrefabs(),
-                this.loadHallRecordItemPrefab(),
-                this.loadHallRecordPopupPrefab(),
-                this.loadRecordImg(),
-                this.loadMatchPopupPrefab(),
-                this.loadMatchImg(),
                 this.loadMailPopupPrefab(),
                 this.loadMailItemPrefab(),
                 this.loadMailDetailPopupPrefab(),
@@ -102,32 +83,6 @@ export default class HallRes {
                 resolve(bundle);
             });
         });
-    }
-
-    private async loadHallRecordItemPrefab(): Promise<void> {
-        if (this.hallRecordItemPrefab) return;
-
-        this.hallRecordItemPrefab = await this.loadPrefab("prefabs/HallRecordItem");
-    }
-
-    private async loadHallRecordPopupPrefab(): Promise<void> {
-        if (this.hallRecordPopupPrefab) return;
-
-        this.hallRecordPopupPrefab = await this.loadPrefab("prefabs/HallRecordPopup");
-    }
-
-    public async loadHallRecordDetailPopupPrefab(): Promise<cc.Prefab> {
-        if (this.hallRecordDetailPopupPrefab) return this.hallRecordDetailPopupPrefab;
-
-        this.hallRecordDetailPopupPrefab = await this.loadPrefab("prefabs/HallRecordDetailPopup");
-        return this.hallRecordDetailPopupPrefab;
-    }
-
-    public async loadHallRecordDetailItemPrefab(): Promise<cc.Prefab> {
-        if (this.hallRecordDetailItemPrefab) return this.hallRecordDetailItemPrefab;
-
-        this.hallRecordDetailItemPrefab = await this.loadPrefab("prefabs/HallRecordDetailItem");
-        return this.hallRecordDetailItemPrefab;
     }
 
     public async loadMailPopupPrefab(): Promise<cc.Prefab> {
@@ -182,6 +137,7 @@ export default class HallRes {
         });
     }
 
+    /* legacy record asset loader removed; retained block disabled
     public async loadRecordImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
         if (Object.keys(this.recordImgMap).length > 0) {
             return this.recordImgMap;
@@ -206,6 +162,8 @@ export default class HallRes {
         });
     }
 
+    }
+    */
     public async loadTopImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
         if (Object.keys(this.topImgMap).length > 0) {
             return this.topImgMap;
@@ -254,6 +212,7 @@ export default class HallRes {
         });
     }
 
+    /* legacy record detail asset loader removed; retained block disabled
     public async loadRecordDetailImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
         if (Object.keys(this.recordDetailImgMap).length > 0) {
             return this.recordDetailImgMap;
@@ -278,6 +237,8 @@ export default class HallRes {
         });
     }
 
+    }
+    */
     public async loadMailImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
         if (Object.keys(this.mailImgMap).length > 0) {
             return this.mailImgMap;
@@ -403,6 +364,7 @@ export default class HallRes {
         });
     }
 
+    /* room and matching prefab loaders removed
     public async loadMatchPopupPrefab(): Promise<cc.Prefab> {
         if (this.matchPopupPrefab) return this.matchPopupPrefab;
 
@@ -435,6 +397,8 @@ export default class HallRes {
     }
 
 
+    */
+    /* legacy room prefab loaders removed
     public async loadRoomSelectPanelPrefabs(): Promise<cc.Prefab> {
         if (this.roomSelectPanelPrefab) return this.roomSelectPanelPrefab;
 
@@ -479,6 +443,8 @@ export default class HallRes {
     }
 
 
+    }
+    */
     public async loadPrefab(path: string): Promise<cc.Prefab> {
         const bundle = await this.loadHallBundle();
 
@@ -496,6 +462,7 @@ export default class HallRes {
     }
 
 
+    /* legacy create-room loader removed
     public async createRoomPopupPrefabs(): Promise<cc.Prefab> {
         if (this.createRoomPopupPrefab) return this.createRoomPopupPrefab;
 
@@ -519,6 +486,8 @@ export default class HallRes {
 
 
 
+    }
+    */
     public playClickAudio(): void {
         if (!this.hallClickAudio) return;
 

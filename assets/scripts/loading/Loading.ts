@@ -4,7 +4,6 @@ import LoginRes from "../login/LoginRes";
 import HallRes from "../../hall/scripts/HallRes";
 import { SceneUtil, ShareRoomUtil } from "../util/SceneUtil";
 import UserData from "../login/entity/UserData";
-import GameRes from "../../paijiu/scripts/pj/GameRes";
 import UIUtil from "../util/UIUtil";
 import UIColorUtil from "../util/UIColorUtil";
 import Http from "../util/Http";
@@ -134,7 +133,6 @@ export default class Loading extends cc.Component {
             this.setTargetProgress(0.4, "大厅资源加载完成...");
 
             if (user) {
-                this.preloadGameResInBackground();
             }
 
             if (user) {
@@ -155,20 +153,11 @@ export default class Loading extends cc.Component {
             await this.waitProgressComplete();
             await this.jumpScene(targetScene, user);
             if (!user) {
-                setTimeout(() => this.preloadGameResInBackground(), 300);
             }
         } catch (e) {
             cc.error("Loading 加载失败:", e);
             this.setTip("加载失败，请检查网络后重试");
         }
-    }
-
-    private preloadGameResInBackground(): void {
-        GameRes.instance.preload().then(() => {
-            return SceneUtil.preloadScene("game_1");
-        }).catch(e => {
-            cc.error("游戏资源后台加载失败:", e);
-        });
     }
 
     private async refreshGuestLogin(guest: any): Promise<any> {

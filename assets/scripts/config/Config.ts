@@ -9,7 +9,6 @@ interface EnvConfig {
     host: string;
     apiPort: number;
     wsPort: number;
-    shareUrl: string;
 }
 
 export default class Config {
@@ -22,10 +21,9 @@ export default class Config {
         [AppEnv.Test]: {
             protocol: "http",
             wsProtocol: "ws",
-            host: "192.168.5.12",
+            host: "192.168.5.198",
             apiPort: 18080,
             wsPort: 19001,
-            shareUrl: "http://192.168.5.8:7456/",
         },
         [AppEnv.Prod]: {
             protocol: "http",
@@ -33,20 +31,11 @@ export default class Config {
             host: "47.120.62.233",
             apiPort: 18080,
             wsPort: 19001,
-            shareUrl: "http://47.120.62.233:8888/",
         },
     };
 
     private static get env(): EnvConfig {
         return this.ENV_CONFIG[this.CURRENT_ENV];
-    }
-
-    public static get IS_TEST(): boolean {
-        return this.CURRENT_ENV === AppEnv.Test;
-    }
-
-    public static get IS_PROD(): boolean {
-        return this.CURRENT_ENV === AppEnv.Prod;
     }
 
     public static get PROTOCOL(): string {
@@ -69,10 +58,6 @@ export default class Config {
         return this.env.wsPort;
     }
 
-    public static get SHARE_URL(): string {
-        return this.env.shareUrl;
-    }
-
     public static get API_URL(): string {
         return `${this.PROTOCOL}://${this.HOST}:${this.API_PORT}${this.API_PATH}`;
     }
@@ -81,3 +66,8 @@ export default class Config {
         return `${this.WS_PROTOCOL}://${this.HOST}:${this.WS_PORT}${this.WS_PATH}`;
     }
 }
+
+
+
+
+

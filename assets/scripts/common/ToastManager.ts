@@ -1,6 +1,7 @@
 import LoginRes from "../login/LoginRes";
 import ToastView from "./ToastView";
 import UIZOrder from "./ui/UIZOrder";
+import I18n from "../i18n/I18n";
 
 export default class ToastManager {
 
@@ -8,6 +9,7 @@ export default class ToastManager {
     private static persistentToastNode: cc.Node = null;
 
     public static async show(msg: string, success: boolean = false) {
+        msg = I18n.translateText(msg);
         if (!msg || !msg.trim()) {
             return;
         }
@@ -54,6 +56,7 @@ export default class ToastManager {
     }
 
     public static async showPersistent(msg: string, success: boolean = false) {
+        msg = I18n.translateText(msg);
         const toastPrefab = await LoginRes.instance.loadToastPrefab();
 
         const scene = cc.director.getScene();

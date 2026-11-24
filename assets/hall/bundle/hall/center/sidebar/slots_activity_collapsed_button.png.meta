@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "cd4f36a0-60ba-4e43-91db-01caf9b59a71",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 90,
+  "height": 190,
+  "platformSettings": {},
+  "subMetas": {
+    "slots_activity_collapsed_button": {
+      "ver": "1.0.6",
+      "uuid": "f4a8cbb3-8bde-414e-9967-1dc6a467df47",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "cd4f36a0-60ba-4e43-91db-01caf9b59a71",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": -0.5,
+      "offsetY": 0,
+      "trimX": 5,
+      "trimY": 0,
+      "width": 79,
+      "height": 190,
+      "rawWidth": 90,
+      "rawHeight": 190,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

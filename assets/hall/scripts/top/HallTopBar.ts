@@ -12,7 +12,6 @@ export default class HallTopBar extends cc.Component {
 
     private playerInfoNode: cc.Node = null;
     private coinBoxNode: cc.Node = null;
-    private roomCardBoxNode: cc.Node = null;
     private emailNode: cc.Node = null;
     private destroyed: boolean = false;
     private unreadRefreshSeq: number = 0;
@@ -20,13 +19,14 @@ export default class HallTopBar extends cc.Component {
     protected onLoad(): void {
         this.playerInfoNode = this.node.getChildByName("PlayerInfo");
         this.coinBoxNode = this.node.getChildByName("CoinBox");
-        this.roomCardBoxNode = this.node.getChildByName("RoomCardBox");
+        const legacyRoomCardBox = this.node.getChildByName("RoomCardBox");
+        if (legacyRoomCardBox) {
+            legacyRoomCardBox.active = false;
+        }
         this.emailNode = this.node.getChildByName("Email");
         const addCoinNode = this.coinBoxNode.getChildByName("Add");
-        const addCardNode = this.roomCardBoxNode.getChildByName("Add");
 
         addCoinNode.on(cc.Node.EventType.TOUCH_END, this.shopShow, this);
-        addCardNode.on(cc.Node.EventType.TOUCH_END, this.shopShow, this);
         if (this.emailNode) {
             this.emailNode.on(cc.Node.EventType.TOUCH_END, this.mailShow, this);
         }
@@ -46,12 +46,10 @@ export default class HallTopBar extends cc.Component {
         const nameLabelNode = this.playerInfoNode?.getChildByName("NameLabel");
         const idLabelNode = this.playerInfoNode?.getChildByName("IdLabel");
         const coinValNode = this.coinBoxNode?.getChildByName("CoinVal");
-        const roomCardValNode = this.roomCardBoxNode?.getChildByName("RoomCardVal");
 
         UIUtil.setLabel(nameLabelNode, String(user.nickname),  UIColorUtil.NICKNAME, UIColorUtil.NICKNAME_OUTLINE, 2);
         UIUtil.setLabel(idLabelNode, `ID: ${user.userId}`, UIColorUtil.USER_ID, UIColorUtil.USER_ID_OUTLINE, 2);
         UIUtil.setLabel(coinValNode, String(user.gold), UIColorUtil.GOLD, UIColorUtil.TITLE, 1);
-        UIUtil.setLabel(roomCardValNode, String(user.roomCard), UIColorUtil.GOLD, UIColorUtil.TITLE, 1);
 
         this.refreshMailRedPoint();
     }

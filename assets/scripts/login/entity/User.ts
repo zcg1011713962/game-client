@@ -24,10 +24,6 @@ export interface User {
      */
     gold: number;
     /**
-     * 房卡
-     */
-    roomCard: number;
-    /**
      * token
      */
     token: string;

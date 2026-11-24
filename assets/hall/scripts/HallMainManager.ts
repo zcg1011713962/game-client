@@ -2,36 +2,91 @@ import HallRes from "./HallRes";
 import HallGameApi, { HallBannerConfig, HallGameEntryConfig } from "./HallGameApi";
 import HallGameCard, { HallGameCardData } from "./HallGameCard";
 import ToastManager from "../../scripts/common/ToastManager";
+import I18n from "../../scripts/i18n/I18n";
 
 const { ccclass } = cc._decorator;
 
 enum HallGameCategory {
     Recommend = "recommend",
-    Competitive = "competitive",
+    Jackpot = "jackpot",
     All = "all",
 }
 
 @ccclass
 export default class HallMainManager extends cc.Component {
     private allGameCards: HallGameCardData[] = [
-        { id: 1, gameCode: "paijiu", gameType: 2, title: "竞技牌九", desc: "经典牌九 · 策略对决", online: "856 在线", tag: "new", cover: "hall_game_cover_paijiu", enabled: true, matchEnabled: true, roomEnabled: true },
-        { id: 2, gameType: 1, title: "敬请期待", desc: "COMING SOON", online: "", tag: "", cover: "hall_game_cover_coming", enabled: false },
+        { id: 1001, gameCode: "royal_slots", gameType: 3, title: "Royal Slots", desc: "", online: "", tag: "new", cover: "royal_slots_cover_clean", enabled: true, matchEnabled: false, roomEnabled: false },
+        { id: 1002, gameCode: "olympus_fortune", gameType: 3, title: "Olympus Fortune", desc: "", online: "", tag: "hot", cover: "olympus_fortune_cover_clean", enabled: true, matchEnabled: false, roomEnabled: false },
+        { id: 1003, gameCode: "dragon_cash", gameType: 3, title: "Dragon Cash", desc: "", online: "", tag: "hot", cover: "dragon_cash_cover_clean", enabled: true, matchEnabled: false, roomEnabled: false },
+        { id: 1004, gameCode: "lucky_toad", gameType: 3, title: "Lucky Toad", desc: "", online: "", tag: "", cover: "lucky_toad_cover_clean", enabled: true, matchEnabled: false, roomEnabled: false },
+        { id: 1005, gameCode: "cleopatra_slots", gameType: 3, title: "Cleopatra Slots", desc: "", online: "", tag: "", cover: "cleopatra_slots_cover_clean", enabled: true, matchEnabled: false, roomEnabled: false },
+        { id: 1006, gameCode: "fruit_party", gameType: 3, title: "Fruit Party", desc: "", online: "", tag: "new", cover: "fruit_party_cover_clean", enabled: true, matchEnabled: false, roomEnabled: false },
     ];
     private bannerConfig: HallBannerConfig = null;
     private enterMatchHandler: (game: HallGameCardData) => void = null;
     private selectedCategory: HallGameCategory = HallGameCategory.Recommend;
 
-    public init(enterMatchHandler: (game: HallGameCardData) => void): void {
-        this.enterMatchHandler = enterMatchHandler;
+    public init(enterMatchHandler?: (game: HallGameCardData) => void): void {
+        this.enterMatchHandler = enterMatchHandler || null;
+        cc.systemEvent.on("LOCALE_CHANGED", this.refreshLocalView, this);
         this.refreshLocalView();
         this.loadRemoteConfig();
     }
 
+    protected onDestroy(): void {
+        cc.systemEvent.off("LOCALE_CHANGED", this.refreshLocalView, this);
+    }
+
     private refreshLocalView(): void {
+        this.translateStaticLabels();
         this.refreshTaskArea();
         this.refreshBanner();
         this.refreshTabs();
         this.refreshGameList();
+        this.translateStaticLabels();
+    }
+
+    private translateStaticLabels(): void {
+        const textMap: { [key: string]: string } = {
+            "本周推荐": "hall.weeklyRecommend",
+            "立即开始": "hall.startNow",
+            "签到领好礼": "hall.signReward",
+            "在线领奖励": "hall.onlineReward",
+            "每日签到": "hall.dailySign",
+            "每日奖励": "hall.dailyReward",
+            "Slots": "hall.slots",
+            "Coming soon": "hall.comingSoon",
+            "敬请期待": "hall.comingSoon",
+        };
+        const labels = this.node.getComponentsInChildren(cc.Label);
+        labels.forEach(label => {
+            const key = textMap[label.string];
+            if (key) label.string = I18n.t(key);
+        });
+        [
+            "GameTabBar/FeaturedButton/Label",
+            "GameTabBar/JackpotButton/Label",
+            "GameTabBar/AllButton/Label",
+            "GameTabBar/ViewAllButton/Label",
+        ].forEach(path => this.centerLabel(path));
+    }
+
+    private centerLabel(path: string): void {
+        const node = this.find(path);
+        if (!node) return;
+        const label = node.getComponent(cc.Label);
+        if (!label) return;
+        const parent = node.parent;
+        if (parent && parent.width > 0) {
+            node.width = parent.width;
+        }
+        label.horizontalAlign = cc.Label.HorizontalAlign.CENTER;
+        label.verticalAlign = cc.Label.VerticalAlign.CENTER;
+        node.anchorX = 0.5;
+        node.anchorY = 0.5;
+        node.x = 0;
+        node.y = 0;
+        I18n.fitLabel(label);
     }
 
     private async loadRemoteConfig(): Promise<void> {
@@ -46,6 +101,8 @@ export default class HallMainManager extends cc.Component {
                 return;
             }
 
+            cc.log("[HallGameApi] game list response", JSON.stringify(res.data.games || []));
+
             this.applyRemoteConfig(res.data.banner, res.data.games || []);
             this.refreshLocalView();
         } catch (e) {
@@ -55,6 +112,14 @@ export default class HallMainManager extends cc.Component {
 
     private applyRemoteConfig(banner: HallBannerConfig, games: HallGameEntryConfig[]): void {
         this.bannerConfig = banner || null;
+
+        cc.log("[HallGameApi] apply games", games.map(item => ({
+            gameId: item.gameId,
+            gameCode: item.gameCode,
+            gameName: item.gameName,
+            title: item.title,
+            coverAsset: item.coverAsset,
+        })));
 
         if (games.length === 0) {
             return;
@@ -68,7 +133,7 @@ export default class HallMainManager extends cc.Component {
             desc: item.subtitle || "",
             online: this.formatOnline(item.onlineCount),
             tag: this.normalizeTag(item.tag),
-            cover: item.coverAsset || "hall_game_cover_coming",
+            cover: item.coverAsset || "",
             bgAsset: item.bgAsset,
             buttonAsset: item.buttonAsset,
             enabled: item.enabled === true || Number(item.enabled) === 1,
@@ -77,15 +142,39 @@ export default class HallMainManager extends cc.Component {
         }));
     }
 
+
     private refreshTaskArea(): void {
-        this.setLabelColor("TaskArea/SignEntry/TitleLabel", new cc.Color(245, 248, 255));
-        this.setLabelColor("TaskArea/SignEntry/DescLabel", new cc.Color(225, 235, 255));
+        this.bindTaskPanelToggle();
+    }
 
-        this.setLabelColor("TaskArea/RewardEntry/TitleLabel", new cc.Color(255, 250, 226));
-        this.setLabelColor("TaskArea/RewardEntry/DescLabel", new cc.Color(255, 238, 190));
+    /** Synchronize the task panel and the collapsed/expanded arrow sprites. */
+    private updateTaskToggle(expanded?: boolean): void {
+        const panel = this.find("TaskArea/ExpandPanel");
+        const background = this.find("TaskArea/ToggleButton/Background");
+        const left = this.find("TaskArea/ToggleButton/ArrowIcon/Left");
+        const right = this.find("TaskArea/ToggleButton/ArrowIcon/Right");
+        if (!panel) return;
 
-        this.bindTouch("TaskArea/SignEntry", () => ToastManager.show("每日签到暂未开放"));
-        this.bindTouch("TaskArea/RewardEntry", () => ToastManager.show("每日奖励暂未开放"));
+        const isExpanded = expanded === undefined ? panel.active : expanded;
+        panel.active = isExpanded;
+        if (background) background.active = !isExpanded;
+        if (left) left.active = isExpanded;
+        if (right) right.active = !isExpanded;
+    }
+
+    private bindTaskPanelToggle(): void {
+        const toggle = this.find("TaskArea/ToggleButton");
+        const panel = this.find("TaskArea/ExpandPanel");
+        if (!toggle || !panel) return;
+
+        toggle.targetOff(this);
+        toggle.on(cc.Node.EventType.TOUCH_END, (event: cc.Event.EventTouch) => {
+            event.stopPropagation();
+            this.updateTaskToggle(!panel.active);
+        }, this);
+
+        // The task list starts collapsed every time the hall is opened.
+        this.updateTaskToggle(false);
     }
 
     private refreshBanner(): void {
@@ -94,8 +183,7 @@ export default class HallMainManager extends cc.Component {
             this.setLabelText("BannerArea/HallBanner/TitleLabel", this.bannerConfig.title || "");
             this.setLabelText("BannerArea/HallBanner/SubTitleLabel", this.bannerConfig.subtitle || "");
             this.setLabelText("BannerArea/HallBanner/OnlineLabel", this.formatOnline(this.bannerConfig.onlineCount));
-            this.setSprite("BannerArea/HallBanner/Bg", this.bannerConfig.bgAsset);
-            this.setSprite("BannerArea/HallBanner/BtnStart", this.bannerConfig.buttonAsset);
+            this.setSprite("BannerArea/HallBanner/Background", this.bannerConfig.bgAsset);
         }
 
         this.setLabelColor("BannerArea/HallBanner/TagLabel", new cc.Color(255, 255, 255));
@@ -103,20 +191,30 @@ export default class HallMainManager extends cc.Component {
         this.setLabelColor("BannerArea/HallBanner/SubTitleLabel", new cc.Color(255, 230, 80));
         this.setLabelColor("BannerArea/HallBanner/OnlineLabel", new cc.Color(220, 235, 230));
 
-        this.bindTouch("BannerArea/HallBanner/BtnStart", () => this.enterBannerGame());
+        const playButton = this.find("BannerArea/HallBanner/PlayButton");
+        if (playButton) playButton.active = true;
     }
 
     private refreshTabs(): void {
-        this.refreshTab("TabBar/TabRecommend", this.selectedCategory === HallGameCategory.Recommend);
-        this.refreshTab("TabBar/TabArena", this.selectedCategory === HallGameCategory.Competitive);
-        this.refreshTab("TabBar/TabAll", this.selectedCategory === HallGameCategory.All);
+        const imgMap = HallRes.instance.centerImgMap;
+        this.setSprite("GameTabBar/FeaturedButton", "featured_button", imgMap);
+        this.setSprite("GameTabBar/JackpotButton", "jackpot_button", imgMap);
+        this.setSprite("GameTabBar/AllButton", "all_button", imgMap);
+        this.setSprite("GameTabBar/ViewAllButton", "view_all_button", imgMap);
+        this.refreshTab("GameTabBar/FeaturedButton", this.selectedCategory === HallGameCategory.Recommend);
+        this.refreshTab("GameTabBar/JackpotButton", this.selectedCategory === HallGameCategory.Jackpot);
+        this.refreshTab("GameTabBar/AllButton", this.selectedCategory === HallGameCategory.All);
 
-        this.setLabelColor("TabBar/BtnViewAll/Label", new cc.Color(235, 240, 255));
+        this.setLabelColor("GameTabBar/ViewAllButton/Label", new cc.Color(235, 240, 255));
 
-        this.bindTouch("TabBar/TabRecommend", () => this.selectCategory(HallGameCategory.Recommend));
-        this.bindTouch("TabBar/TabArena", () => this.selectCategory(HallGameCategory.Competitive));
-        this.bindTouch("TabBar/TabAll", () => this.selectCategory(HallGameCategory.All));
-        this.bindTouch("TabBar/BtnViewAll", () => ToastManager.show("更多游戏敬请期待"));
+        this.bindTouch("GameTabBar/FeaturedButton", () => this.selectCategory(HallGameCategory.Recommend));
+        this.setLabelText("GameTabBar/FeaturedButton/Label", I18n.t("hall.recommend"));
+        this.setLabelText("GameTabBar/JackpotButton/Label", I18n.t("hall.jackpot"));
+        this.setLabelText("GameTabBar/AllButton/Label", I18n.t("hall.all"));
+        this.setLabelText("GameTabBar/ViewAllButton/Label", I18n.t("hall.viewAll"));
+        this.bindTouch("GameTabBar/JackpotButton", () => this.selectCategory(HallGameCategory.Jackpot));
+        this.bindTouch("GameTabBar/AllButton", () => this.selectCategory(HallGameCategory.All));
+        this.bindTouch("GameTabBar/ViewAllButton", () => ToastManager.show("更多游戏敬请期待"));
     }
 
     private refreshTab(path: string, selected: boolean): void {
@@ -154,7 +252,7 @@ export default class HallMainManager extends cc.Component {
             return this.allGameCards;
         }
 
-        if (this.selectedCategory === HallGameCategory.Competitive) {
+        if (this.selectedCategory === HallGameCategory.Jackpot) {
             return this.allGameCards.filter(item => item.gameType === 2);
         }
 
@@ -163,29 +261,13 @@ export default class HallMainManager extends cc.Component {
     }
 
     private findGameListContent(): cc.Node {
-        return this.find("GameList/View/Content") || this.find("GameList/Content");
+        return this.find("GameList/ScrollView/Content") || this.find("GameList/Content");
     }
 
     private enterMatch(game: HallGameCardData): void {
         if (this.enterMatchHandler) {
             this.enterMatchHandler(game);
         }
-    }
-
-    private enterBannerGame(): void {
-        if (this.bannerConfig && this.bannerConfig.enabled === false) {
-            ToastManager.show("敬请期待");
-            return;
-        }
-
-        const gameId = this.bannerConfig ? this.bannerConfig.gameId : 1;
-        const game = this.allGameCards.filter(item => item.id === gameId)[0];
-        if (!game) {
-            ToastManager.show("敬请期待");
-            return;
-        }
-
-        this.enterGame(game);
     }
 
     private enterGame(game: HallGameCardData): void {
@@ -203,7 +285,7 @@ export default class HallMainManager extends cc.Component {
     }
 
     private formatOnline(count: number): string {
-        return `${count || 0} 在线`;
+        return I18n.t("hall.online", count || 0);
     }
 
     private normalizeTag(tag: string): "hot" | "new" | "" {

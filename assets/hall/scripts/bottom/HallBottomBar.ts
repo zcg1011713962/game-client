@@ -15,10 +15,9 @@ export default class HallBottomBar extends cc.Component {
    private bindButtons(): void {
       this.shopNode = this.node.getChildByName("Shop");
       this.recordNode = this.node.getChildByName("Record");
+      if (this.recordNode) this.recordNode.active = false;
       this.centerNode = this.node.getChildByName("Center");
 
-      this.bindButton(this.centerNode, this.onCenterClick);
-      this.bindButton(this.recordNode, this.onRecordClick);
       this.bindButton(this.shopNode, this.shopShow);
    }
 
@@ -34,17 +33,7 @@ export default class HallBottomBar extends cc.Component {
       HallUIManager.instance.showShop();
    }
 
-   private onRecordClick() {
-      HallUIManager.instance.showRecord(cc.find("Canvas"), null);
-   }
-
-   private onCenterClick() {
-      HallUIManager.instance.startMatchWithPopup();
-   }
-
    protected onDestroy(): void {
-      this.centerNode && this.centerNode.off(cc.Node.EventType.TOUCH_END, this.onCenterClick, this);
-      this.recordNode && this.recordNode.off(cc.Node.EventType.TOUCH_END, this.onRecordClick, this);
       this.shopNode && this.shopNode.off(cc.Node.EventType.TOUCH_END, this.shopShow, this);
    }
 

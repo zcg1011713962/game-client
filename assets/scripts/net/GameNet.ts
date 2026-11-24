@@ -1,4 +1,4 @@
-import WsClient from "../../paijiu/scripts/pj/net/WsClient";
+import WsClient from "./WsClient";
 import { GameCode } from "./GameCode";
 
 export default class GameNet {
