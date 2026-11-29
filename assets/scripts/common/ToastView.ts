@@ -6,10 +6,10 @@ const { ccclass, property } = cc._decorator;
 @ccclass
 export default class ToastView extends cc.Component {
 
-    private static readonly MIN_TEXT_WIDTH = 180;
-    private static readonly MAX_TEXT_WIDTH = 840;
-    private static readonly HORIZONTAL_PADDING = 60;
-    private static readonly VERTICAL_PADDING = 40;
+    private static readonly MIN_TEXT_WIDTH = 220;
+    private static readonly MAX_TEXT_WIDTH = 760;
+    private static readonly HORIZONTAL_PADDING = 72;
+    private static readonly VERTICAL_PADDING = 46;
 
     private msgLabelNode!: cc.Node;
     private duration: number = 1.5;
@@ -24,12 +24,12 @@ export default class ToastView extends cc.Component {
             this.duration = Math.min(4, Math.max(1.5, msg.length * 0.08));
 
             this.node.opacity = 0;
-            this.node.scale = 0.8;
+            this.node.scale = 0.86;
 
             cc.tween(this.node)
-            .to(0.15, { opacity: 255, scale: 1 })
+            .to(0.18, { opacity: 255, scale: 1 }, { easing: "backOut" })
             .delay(this.duration)
-            .to(0.2, { opacity: 0, scale: 0.9 })
+            .to(0.2, { opacity: 0, scale: 0.94 }, { easing: "quadIn" })
             .call(() => {
                 this.node.destroy();
             })

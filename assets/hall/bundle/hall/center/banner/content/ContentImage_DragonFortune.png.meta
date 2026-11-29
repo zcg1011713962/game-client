@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "b821e126-6cda-4e2f-a7fb-c37d42887ac3",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 1536,
+  "height": 1024,
+  "platformSettings": {},
+  "subMetas": {
+    "ContentImage_DragonFortune": {
+      "ver": "1.0.6",
+      "uuid": "90f34e82-c4dd-4146-9a14-7e98a54f5bcd",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "b821e126-6cda-4e2f-a7fb-c37d42887ac3",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": -27,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 1482,
+      "height": 1024,
+      "rawWidth": 1536,
+      "rawHeight": 1024,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

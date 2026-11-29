@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "817ef858-34ac-4264-b3e4-64d1f9e2e64c",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 1536,
+  "height": 1024,
+  "platformSettings": {},
+  "subMetas": {
+    "ContentImage_EgyptianGold": {
+      "ver": "1.0.6",
+      "uuid": "b9b1de7c-b8e2-42f5-989d-8d8a9474ed91",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "817ef858-34ac-4264-b3e4-64d1f9e2e64c",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 1536,
+      "height": 1024,
+      "rawWidth": 1536,
+      "rawHeight": 1024,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

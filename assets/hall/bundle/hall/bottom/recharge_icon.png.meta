@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "81a4c891-0a9b-4598-985f-dc446a805519",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 1448,
+  "height": 1086,
+  "platformSettings": {},
+  "subMetas": {
+    "recharge_icon": {
+      "ver": "1.0.6",
+      "uuid": "5d1fdd03-f04c-458d-b668-5e288d0b1636",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "81a4c891-0a9b-4598-985f-dc446a805519",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 1,
+      "offsetY": 2,
+      "trimX": 4,
+      "trimY": 1,
+      "width": 134,
+      "height": 114,
+      "rawWidth": 140,
+      "rawHeight": 120,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

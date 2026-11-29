@@ -8,14 +8,12 @@ import { ServerMsg } from "../../scripts/login/entity/ServerMsg";
 import ToastManager from "../../scripts/common/ToastManager";
 import HallTopBar from "./top/HallTopBar";
 import UIZOrder from "../../scripts/common/ui/UIZOrder";
-import MailPopup from "./mail/MailPopup";
 import HallMainManager from "./HallMainManager";
 
 const {ccclass} = cc._decorator;
 
 @ccclass
 export default class HallUIManager extends cc.Component {
-    public mailPopupNode!: cc.Node;
    
     
     private topBar!: cc.Node;
@@ -394,54 +392,6 @@ export default class HallUIManager extends cc.Component {
     
     }
     */
-    public async showMail(parent: cc.Node) {
-        const valid = () => !this.destroyed && cc.isValid(this.node) && cc.isValid(parent);
-
-        if (!HallRes.instance.mailPopupPrefab) {
-            HallRes.instance.mailPopupPrefab = await HallRes.instance.loadMailPopupPrefab();
-            if (!valid()) {
-                return;
-            }
-        }
-
-        if (!HallRes.instance.mailItemPrefab) {
-            HallRes.instance.mailItemPrefab = await HallRes.instance.loadMailItemPrefab();
-            if (!valid()) {
-                return;
-            }
-        }
-
-        if (Object.keys(HallRes.instance.mailImgMap).length === 0) {
-            await HallRes.instance.loadMailImg();
-            if (!valid()) {
-                return;
-            }
-        }
-
-        let popupNode = this.mailPopupNode;
-        if (!popupNode || !cc.isValid(popupNode)) {
-            popupNode = cc.instantiate(HallRes.instance.mailPopupPrefab);
-            parent.addChild(popupNode);
-            this.mailPopupNode = popupNode;
-        } else {
-            popupNode.active = true;
-        }
-
-        let popup = popupNode.getComponent(MailPopup);
-        if (!popup) {
-            popup = popupNode.addComponent(MailPopup);
-        }
-        if (popup && cc.isValid(popupNode)) {
-            popup.loadFirstPage();
-        }
-    }
-
-    public hideMail(): void {
-        if (this.mailPopupNode && cc.isValid(this.mailPopupNode)) {
-            this.mailPopupNode.active = false;
-        }
-    }
-
 
     protected onDestroy(): void {
         if (this.destroyed) {

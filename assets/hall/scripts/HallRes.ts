@@ -11,13 +11,10 @@ export default class HallRes {
     public topBarPrefab: cc.Prefab = null;
     public bottomBarPrefab: cc.Prefab = null;
     public hallGameCardPrefab: cc.Prefab = null;
-    public mailPopupPrefab!: cc.Prefab;
-    public mailItemPrefab!: cc.Prefab;
-    public mailDetailPopupPrefab!: cc.Prefab;
 
     public topImgMap: { [key: string]: cc.SpriteFrame } = {};
     public centerImgMap: { [key: string]: cc.SpriteFrame } = {};
-    public mailImgMap: { [key: string]: cc.SpriteFrame } = {};
+    public bannerContentImgMap: { [key: string]: cc.SpriteFrame } = {};
 
     public static get instance(): HallRes {
         if (!this._instance) {
@@ -40,6 +37,7 @@ export default class HallRes {
             this.loadTopBarPrefabs(),
             this.loadTopImg(),
             this.loadCenterImg(),
+            this.loadBannerContentImg(),
             this.loadBottomBarPrefabs(),
             this.loadHallGameCardPrefab(),
         ]);
@@ -55,10 +53,6 @@ export default class HallRes {
             Promise.all([
                 this.loadHallBgmAudio(),
                 this.loadHallClickAudio(),
-                this.loadMailPopupPrefab(),
-                this.loadMailItemPrefab(),
-                this.loadMailDetailPopupPrefab(),
-                this.loadMailImg(),
             ]).catch(e => {
                 cc.error("大厅延迟资源加载失败:", e);
             });
@@ -83,27 +77,6 @@ export default class HallRes {
                 resolve(bundle);
             });
         });
-    }
-
-    public async loadMailPopupPrefab(): Promise<cc.Prefab> {
-        if (this.mailPopupPrefab) return this.mailPopupPrefab;
-
-        this.mailPopupPrefab = await this.loadPrefab("prefabs/MailPopup");
-        return this.mailPopupPrefab;
-    }
-
-    public async loadMailItemPrefab(): Promise<cc.Prefab> {
-        if (this.mailItemPrefab) return this.mailItemPrefab;
-
-        this.mailItemPrefab = await this.loadPrefab("prefabs/MailItem");
-        return this.mailItemPrefab;
-    }
-
-    public async loadMailDetailPopupPrefab(): Promise<cc.Prefab> {
-        if (this.mailDetailPopupPrefab) return this.mailDetailPopupPrefab;
-
-        this.mailDetailPopupPrefab = await this.loadPrefab("prefabs/MailDetailPopup");
-        return this.mailDetailPopupPrefab;
     }
 
     public async loadAvatarImg(name: string): Promise<cc.SpriteFrame> {
@@ -137,33 +110,6 @@ export default class HallRes {
         });
     }
 
-    /* legacy record asset loader removed; retained block disabled
-    public async loadRecordImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
-        if (Object.keys(this.recordImgMap).length > 0) {
-            return this.recordImgMap;
-        }
-
-        const bundle = await this.loadHallBundle();
-
-        return new Promise((resolve, reject) => {
-            bundle.loadDir("hall/record", cc.SpriteFrame, (err, assets: cc.SpriteFrame[]) => {
-                if (err) {
-                    cc.error("大厅战绩图片加载失败", err);
-                    reject(err);
-                    return;
-                }
-
-                assets.forEach(sp => {
-                    this.recordImgMap[sp.name] = sp;
-                });
-
-                resolve(this.recordImgMap);
-            });
-        });
-    }
-
-    }
-    */
     public async loadTopImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
         if (Object.keys(this.topImgMap).length > 0) {
             return this.topImgMap;
@@ -212,53 +158,20 @@ export default class HallRes {
         });
     }
 
-    /* legacy record detail asset loader removed; retained block disabled
-    public async loadRecordDetailImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
-        if (Object.keys(this.recordDetailImgMap).length > 0) {
-            return this.recordDetailImgMap;
+    public async loadBannerContentImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
+        if (Object.keys(this.bannerContentImgMap).length > 0) {
+            return this.bannerContentImgMap;
         }
-
         const bundle = await this.loadHallBundle();
-
         return new Promise((resolve, reject) => {
-            bundle.loadDir("hall/record/detail", cc.SpriteFrame, (err, assets: cc.SpriteFrame[]) => {
+            bundle.loadDir("hall/center/banner/content", cc.SpriteFrame, (err, assets: cc.SpriteFrame[]) => {
                 if (err) {
-                    cc.error("大厅战绩详情图片加载失败", err);
+                    cc.error("大厅Banner内容图片加载失败", err);
                     reject(err);
                     return;
                 }
-
-                assets.forEach(sp => {
-                    this.recordDetailImgMap[sp.name] = sp;
-                });
-
-                resolve(this.recordDetailImgMap);
-            });
-        });
-    }
-
-    }
-    */
-    public async loadMailImg(): Promise<{ [key: string]: cc.SpriteFrame }> {
-        if (Object.keys(this.mailImgMap).length > 0) {
-            return this.mailImgMap;
-        }
-
-        const bundle = await this.loadHallBundle();
-
-        return new Promise((resolve, reject) => {
-            bundle.loadDir("hall/mail", cc.SpriteFrame, (err, assets: cc.SpriteFrame[]) => {
-                if (err) {
-                    cc.error("邮件图片加载失败", err);
-                    reject(err);
-                    return;
-                }
-
-                assets.forEach(sp => {
-                    this.mailImgMap[sp.name] = sp;
-                });
-
-                resolve(this.mailImgMap);
+                assets.forEach(sp => this.bannerContentImgMap[sp.name] = sp);
+                resolve(this.bannerContentImgMap);
             });
         });
     }

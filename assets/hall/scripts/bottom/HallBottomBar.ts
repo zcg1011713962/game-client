@@ -1,24 +1,41 @@
 import HallUIManager from "../HallUIManager";
+import I18n from "../../../scripts/i18n/I18n";
 
 const { ccclass, property } = cc._decorator;
 
 @ccclass
 export default class HallBottomBar extends cc.Component {
-   private shopNode: cc.Node | null = null;
-   private recordNode: cc.Node | null = null;
-   private centerNode: cc.Node | null = null;
+   private depositNode: cc.Node | null = null;
+   private withdrawNode: cc.Node | null = null;
+   private quickPlayNode: cc.Node | null = null;
 
    protected onLoad(): void {
       this.bindButtons();
    }
 
    private bindButtons(): void {
-      this.shopNode = this.node.getChildByName("Shop");
-      this.recordNode = this.node.getChildByName("Record");
-      if (this.recordNode) this.recordNode.active = false;
-      this.centerNode = this.node.getChildByName("Center");
+      this.depositNode = this.node.getChildByName("DepositButton");
+      this.withdrawNode = this.node.getChildByName("WithdrawButton");
+      this.quickPlayNode = this.node.getChildByName("QuickPlayButton");
+      this.refreshLabels();
 
-      this.bindButton(this.shopNode, this.shopShow);
+      this.bindButton(this.depositNode, this.showDeposit);
+      this.bindButton(this.withdrawNode, this.showWithdraw);
+   }
+
+   private refreshLabels(): void {
+      const labels: { [key: string]: string } = {
+         DepositButton: "hall.deposit",
+         QuickPlayButton: "hall.quickPlay",
+         WithdrawButton: "hall.withdraw",
+      };
+      Object.keys(labels).forEach(name => {
+         const node = this.node.getChildByName(name);
+         const labelNode = node && node.getChildByName("Label");
+         const label = labelNode && labelNode.getComponent(cc.Label);
+         if (label) label.string = I18n.t(labels[name]);
+      });
+      cc.systemEvent.on("LOCALE_CHANGED", this.refreshLabels, this);
    }
 
    private bindButton(node: cc.Node | null, handler: () => void): void {
@@ -29,12 +46,18 @@ export default class HallBottomBar extends cc.Component {
       node.on(cc.Node.EventType.TOUCH_END, handler, this);
    }
 
-   private shopShow() {
+   private showDeposit() {
+      HallUIManager.instance.showShop();
+   }
+
+   private showWithdraw() {
       HallUIManager.instance.showShop();
    }
 
    protected onDestroy(): void {
-      this.shopNode && this.shopNode.off(cc.Node.EventType.TOUCH_END, this.shopShow, this);
+      cc.systemEvent.off("LOCALE_CHANGED", this.refreshLabels, this);
+      this.depositNode && this.depositNode.off(cc.Node.EventType.TOUCH_END, this.showDeposit, this);
+      this.withdrawNode && this.withdrawNode.off(cc.Node.EventType.TOUCH_END, this.showWithdraw, this);
    }
 
 

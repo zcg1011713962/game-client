@@ -2,6 +2,9 @@ export type Locale = "zh-CN" | "en-US" | "ja-JP";
 export type TextRole = "title" | "button" | "body" | "small" | "taskTitle" | "taskBody";
 
 const DICT: { [key: string]: { [key in Locale]?: string } } = {
+    "hall.deposit": { "zh-CN": "\u5145\u503c", "en-US": "Deposit", "ja-JP": "\u5165\u91d1" },
+    "hall.quickPlay": { "zh-CN": "\u5feb\u901f\u5f00\u59cb", "en-US": "Quick Play", "ja-JP": "\u30af\u30a4\u30c3\u30af\u30d7\u30ec\u30a4" },
+    "hall.withdraw": { "zh-CN": "\u63d0\u73b0", "en-US": "Withdraw", "ja-JP": "\u51fa\u91d1" },
     "hall.recommend": { "zh-CN": "推荐", "en-US": "Featured", "ja-JP": "おすすめ" },
     "hall.slots": { "zh-CN": "老虎机", "en-US": "Slots", "ja-JP": "スロット" },
     "hall.new": { "zh-CN": "新游", "en-US": "New", "ja-JP": "新作" },

@@ -25,16 +25,26 @@ export default class HallMainManager extends cc.Component {
     private bannerConfig: HallBannerConfig = null;
     private enterMatchHandler: (game: HallGameCardData) => void = null;
     private selectedCategory: HallGameCategory = HallGameCategory.Recommend;
+    private bannerIndex = 0;
+    private bannerFrames: cc.SpriteFrame[] = [];
+    private bannerTimer: any = null;
+    private taskPanelBaseX: number = null;
+    private taskToggleInitialized = false;
 
     public init(enterMatchHandler?: (game: HallGameCardData) => void): void {
         this.enterMatchHandler = enterMatchHandler || null;
         cc.systemEvent.on("LOCALE_CHANGED", this.refreshLocalView, this);
         this.refreshLocalView();
         this.loadRemoteConfig();
+        this.initBannerCarousel();
     }
 
     protected onDestroy(): void {
         cc.systemEvent.off("LOCALE_CHANGED", this.refreshLocalView, this);
+        if (this.bannerTimer != null) {
+            clearInterval(this.bannerTimer);
+            this.bannerTimer = null;
+        }
     }
 
     private refreshLocalView(): void {
@@ -156,7 +166,32 @@ export default class HallMainManager extends cc.Component {
         if (!panel) return;
 
         const isExpanded = expanded === undefined ? panel.active : expanded;
-        panel.active = isExpanded;
+        if (this.taskPanelBaseX === null) {
+            this.taskPanelBaseX = panel.x;
+        }
+
+        panel.stopAllActions();
+        const hiddenX = this.taskPanelBaseX + Math.max(panel.width, 120);
+        // Initial state is applied immediately; subsequent changes animate.
+        if (!this.taskToggleInitialized) {
+            panel.active = isExpanded;
+            panel.x = isExpanded ? this.taskPanelBaseX : hiddenX;
+            panel.opacity = isExpanded ? 255 : 0;
+            this.taskToggleInitialized = true;
+        } else {
+            panel.active = true;
+            panel.x = isExpanded ? hiddenX : this.taskPanelBaseX;
+            panel.opacity = isExpanded ? 0 : 255;
+            cc.tween(panel)
+                .to(0.25, {
+                    x: isExpanded ? this.taskPanelBaseX : hiddenX,
+                    opacity: isExpanded ? 255 : 0,
+                }, { easing: "quadOut" })
+                .call(() => {
+                    panel.active = isExpanded;
+                })
+                .start();
+        }
         if (background) background.active = !isExpanded;
         if (left) left.active = isExpanded;
         if (right) right.active = !isExpanded;
@@ -164,14 +199,23 @@ export default class HallMainManager extends cc.Component {
 
     private bindTaskPanelToggle(): void {
         const toggle = this.find("TaskArea/ToggleButton");
+        const background = this.find("TaskArea/ToggleButton/Background");
         const panel = this.find("TaskArea/ExpandPanel");
         if (!toggle || !panel) return;
 
-        toggle.targetOff(this);
-        toggle.on(cc.Node.EventType.TOUCH_END, (event: cc.Event.EventTouch) => {
+        const onToggle = (event: cc.Event.EventTouch) => {
             event.stopPropagation();
             this.updateTaskToggle(!panel.active);
-        }, this);
+        };
+        toggle.targetOff(this);
+        toggle.on(cc.Node.EventType.TOUCH_END, onToggle, this);
+        // Background is the actual hit area in the prefab. Bind it as well so
+        // clicks are handled even when the parent node does not receive the
+        // bubbled touch event in the current Cocos input configuration.
+        if (background) {
+            background.targetOff(this);
+            background.on(cc.Node.EventType.TOUCH_END, onToggle, this);
+        }
 
         // The task list starts collapsed every time the hall is opened.
         this.updateTaskToggle(false);
@@ -193,6 +237,57 @@ export default class HallMainManager extends cc.Component {
 
         const playButton = this.find("BannerArea/HallBanner/PlayButton");
         if (playButton) playButton.active = true;
+        this.renderBannerFrame();
+    }
+
+    private async initBannerCarousel(): Promise<void> {
+        try {
+            await HallRes.instance.loadBannerContentImg();
+            const map = HallRes.instance.bannerContentImgMap;
+            const preferred = ["ContentImage", "ContentImage_Queen777", "ContentImage_Dragon777", "ContentImage_RoyalLion",
+                "ContentImage_DragonFortune", "ContentImage_LuckyPhoenix", "ContentImage_EgyptianGold",
+                "ContentImage_PirateTreasure", "ContentImage_FancyFruits"];
+            this.bannerFrames = preferred.map(name => map[name]).filter(frame => !!frame);
+            if (this.bannerFrames.length === 0) {
+                this.bannerFrames = Object.keys(map).sort().map(name => map[name]);
+            }
+            this.bannerIndex = 0;
+            this.renderBannerFrame();
+            this.bindTouch("BannerArea/HallBanner/ArrowLeft", () => this.switchBanner(-1));
+            this.bindTouch("BannerArea/HallBanner/ArrowRight", () => this.switchBanner(1));
+            if (this.bannerFrames.length > 1) {
+                this.bannerTimer = setInterval(() => this.switchBanner(1), 5000);
+            }
+        } catch (e) {
+            cc.warn("Banner轮播资源加载失败", e);
+        }
+    }
+
+    private switchBanner(offset: number): void {
+        if (this.bannerFrames.length < 2) return;
+        this.bannerIndex = (this.bannerIndex + offset + this.bannerFrames.length) % this.bannerFrames.length;
+        this.renderBannerFrame();
+    }
+
+    private renderBannerFrame(): void {
+        const node = this.find("BannerArea/HallBanner/ContentImage");
+        const sprite = node && node.getComponent(cc.Sprite);
+        if (sprite && this.bannerFrames[this.bannerIndex]) {
+            sprite.spriteFrame = this.bannerFrames[this.bannerIndex];
+        }
+        ["Dot1", "Dot2", "Dot3"].forEach((dot, index) => {
+            const item = this.find(`BannerArea/HallBanner/PageIndicator/${dot}`);
+            if (item) {
+                item.active = true;
+                const selected = index === (this.bannerIndex % 3);
+                const sprite = item.getComponent(cc.Sprite);
+                if (sprite) {
+                    const frameName = selected ? "Dot1" : "Dot2";
+                    const frame = HallRes.instance.centerImgMap[frameName];
+                    if (frame) sprite.spriteFrame = frame;
+                }
+            }
+        });
     }
 
     private refreshTabs(): void {
