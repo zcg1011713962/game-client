@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 1080 1920">
+  <style>
+    text{font-family:'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#263342;font-size:35px}
+    .small{font-size:25px}.tiny{font-size:22px}.title{font-size:48px;font-weight:bold}.section{font-size:32px;font-weight:bold}
+    .box{fill:#fff;stroke:#6f7b88;stroke-width:3}.muted{fill:#e8edf1;stroke:#6f7b88;stroke-width:3}
+    .action{fill:#f9e5ab;stroke:#6f7b88;stroke-width:3}.secondary{fill:#e6dff1;stroke:#6f7b88;stroke-width:3}
+  </style>
+  <rect width="1080" height="1920" fill="#d5dbe0"/>
+  <rect x="34" y="35" width="1012" height="1850" rx="44" class="box"/>
+  <text x="540" y="122" class="title" text-anchor="middle">充值 / Deposit</text>
+  <rect x="920" y="65" width="78" height="78" rx="12" class="muted"/><text x="959" y="119" text-anchor="middle">×</text>
+  <text x="80" y="210" class="small">USDT → 金币　　网络：TRC20</text>
+  <rect x="70" y="250" width="940" height="112" rx="18" class="muted"/>
+  <text x="100" y="298" class="small">兑换比例（服务端）</text><text x="100" y="340">1 USDT ≈ 100 金币</text>
+  <text x="75" y="430" class="section">选择充值金额 / Amount (USDT)</text>
+  <g class="box"><rect x="70" y="465" width="280" height="110" rx="16"/><rect x="400" y="465" width="280" height="110" rx="16"/><rect x="730" y="465" width="280" height="110" rx="16"/><rect x="70" y="600" width="280" height="110" rx="16"/><rect x="400" y="600" width="280" height="110" rx="16"/><rect x="730" y="600" width="280" height="110" rx="16"/></g>
+  <g text-anchor="middle"><text x="210" y="534">10</text><text x="540" y="534">20</text><text x="870" y="534">50</text><text x="210" y="669">100</text><text x="540" y="669">500</text><text x="870" y="669" class="small">自定义</text></g>
+  <rect x="95" y="755" width="890" height="105" rx="20" class="action"/><text x="540" y="820" text-anchor="middle">创建充值订单 / Create Order</text>
+  <text x="75" y="930" class="section">订单信息 / Order</text>
+  <rect x="70" y="965" width="940" height="135" rx="16" class="muted"/><text x="100" y="1018" class="small">精确支付金额：-- USDT　　[复制]</text><text x="100" y="1068" class="small">剩余时间：--:--　状态：待创建</text>
+  <rect x="70" y="1130" width="335" height="335" rx="16" class="box"/><text x="238" y="1310" text-anchor="middle" class="small">二维码</text>
+  <rect x="435" y="1130" width="575" height="335" rx="16" class="box"/><text x="460" y="1195" class="small">收款地址 / Address</text><text x="460" y="1275" class="small">订单创建后显示</text><rect x="460" y="1345" width="525" height="82" rx="12" class="secondary"/><text x="722" y="1398" text-anchor="middle" class="small">复制地址 / Copy</text>
+  <rect x="70" y="1510" width="940" height="165" rx="16" class="muted"/><text x="100" y="1565" class="small">注意：仅向本订单地址转入 USDT-TRC20</text><text x="100" y="1615" class="small">按精确金额付款；过期后重新创建订单</text>
+  <rect x="70" y="1720" width="940" height="95" rx="16" class="secondary"/><text x="540" y="1781" text-anchor="middle">充值记录 / History　›</text>
+  <text x="540" y="1855" text-anchor="middle" class="tiny">低保真原型 · 数据与美术均为示意</text>
+</svg>

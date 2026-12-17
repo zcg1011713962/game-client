@@ -47,11 +47,11 @@ export default class HallBottomBar extends cc.Component {
    }
 
    private showDeposit() {
-      HallUIManager.instance.showShop();
+      HallUIManager.instance.showDepositPopup();
    }
 
    private showWithdraw() {
-      HallUIManager.instance.showShop();
+      HallUIManager.instance.showWithdrawPopup();
    }
 
    protected onDestroy(): void {

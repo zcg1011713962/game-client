@@ -1,0 +1,22 @@
+{
+  "source": "assets/hall/bundle/hall/activity/signin",
+  "prefab": "assets/hall/bundle/prefabs/activity/SevenDaySignInPopup.prefab",
+  "engine": "Cocos Creator 2.4.11",
+  "referenceCheck": "all remaining PNG SpriteFrames are referenced by SevenDaySignInPopup.prefab",
+  "assets": [
+    ["signin_panel_bg_v2.png",1024,1575,820,1260],
+    ["signin_status_bg_v2.png",588,112,470,90],
+    ["signin_day_card_v2.png",438,188,350,150],
+    ["signin_day7_card.png",900,186,720,150],
+    ["signin_claim_button_v2.png",775,186,600,110],
+    ["signin_card_locked_overlay.png",438,180,350,150],
+    ["signin_title_decor.png",538,179,430,120],
+    ["signin_close.png",120,121,112,74],
+    ["signin_coin.png",180,181,145,97],
+    ["signin_claimed_v2.png",70,71,56,56],
+    ["signin_locked_v2.png",52,70,56,56],
+    ["signin_today_badge.png",180,42,170,68],
+    ["signin_glow.png",360,155,360,155],
+    ["signin_mask.png",2,2,1080,1920]
+  ]
+}

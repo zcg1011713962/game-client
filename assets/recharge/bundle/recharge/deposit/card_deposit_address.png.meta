@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "6882fa01-4531-466d-9077-ab877e256080",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 800,
+  "height": 439,
+  "platformSettings": {},
+  "subMetas": {
+    "card_deposit_address": {
+      "ver": "1.0.6",
+      "uuid": "598294f9-59d6-4cd7-8e17-66c041b6f051",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "6882fa01-4531-466d-9077-ab877e256080",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0.5,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 800,
+      "height": 438,
+      "rawWidth": 800,
+      "rawHeight": 439,
+      "borderTop": 32,
+      "borderBottom": 32,
+      "borderLeft": 85,
+      "borderRight": 85,
+      "subMetas": {}
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "method": "direct in-place optimization; no duplicate output kept",
+  "deletedUnreferencedAssets": [],
+  "alphaCropped": ["signin_close.png","signin_coin.png","signin_claimed_v2.png","signin_locked_v2.png","signin_today_badge.png"],
+  "resizedToNodeDerivedTargets": true,
+  "metaDimensionsUpdated": true,
+  "prefabUuidReferencesPreserved": true,
+  "editorCache": "not edited; developer must refresh Cocos import cache"
+}

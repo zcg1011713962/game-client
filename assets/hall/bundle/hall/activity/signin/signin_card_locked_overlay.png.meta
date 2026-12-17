@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "6271896f-e74a-4c9e-b8cd-67c548526fe8",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 438,
+  "height": 180,
+  "platformSettings": {},
+  "subMetas": {
+    "signin_card_locked_overlay": {
+      "ver": "1.0.6",
+      "uuid": "076bbd9d-9423-4d8b-b799-00f56e9c0a64",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "6271896f-e74a-4c9e-b8cd-67c548526fe8",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0,
+      "trimX": 0,
+      "trimY": 0,
+      "width": 438,
+      "height": 180,
+      "rawWidth": 438,
+      "rawHeight": 180,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

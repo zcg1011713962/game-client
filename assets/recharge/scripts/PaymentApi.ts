@@ -48,9 +48,9 @@ export default class PaymentApi {
     }
     private static async post<T>(path: string, data: any): Promise<T> {
         const user = UserData.get();
-        if (!user || !user.token) throw new Error("请先登录");
+        if (!user || !user.token) throw new Error("Please sign in first");
         const res = await Http.postAsync<ServerMsg<T>>(Config.API_URL + "/payment/" + path, data, { token: user.token });
-        if (!res || res.code !== 0) throw new Error(res && res.msg ? res.msg : "充值服务暂时不可用");
+        if (!res || res.code !== 0) throw new Error(res && res.msg ? res.msg : "Payment service is temporarily unavailable");
         return res.data;
     }
 }

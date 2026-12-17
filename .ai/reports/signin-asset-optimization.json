@@ -1,0 +1,25 @@
+{
+  "skill": "ui-asset-optimization",
+  "engine": "Cocos Creator 2.4.11",
+  "sourceDirectory": "assets/hall/bundle/hall/activity/signin",
+  "prefab": "assets/hall/bundle/prefabs/activity/SevenDaySignInPopup.prefab",
+  "method": "alpha crop for transparent icons; proportional target texture sizing from current node sizes",
+  "deletedUnreferencedAssets": [],
+  "manualEditorStep": "Refresh Cocos import cache and reopen the Prefab; library/imports is generated and was not edited.",
+  "assets": [
+    {"name":"signin_panel_bg_v2","textureSize":[1024,1575],"nodeSize":[820,1260],"spriteType":"SIMPLE"},
+    {"name":"signin_status_bg_v2","textureSize":[588,112],"nodeSize":[470,90],"spriteType":"SIMPLE"},
+    {"name":"signin_day_card_v2","textureSize":[438,188],"nodeSize":[350,150],"spriteType":"SIMPLE"},
+    {"name":"signin_day7_card","textureSize":[900,186],"nodeSize":[720,150],"spriteType":"SIMPLE"},
+    {"name":"signin_claim_button_v2","textureSize":[775,186],"nodeSize":[600,110],"spriteType":"SIMPLE"},
+    {"name":"signin_card_locked_overlay","textureSize":[438,180],"nodeSize":[350,150],"spriteType":"SIMPLE"},
+    {"name":"signin_title_decor","textureSize":[538,179],"nodeSize":[430,120],"spriteType":"SIMPLE"},
+    {"name":"signin_close","textureSize":[120,121],"nodeSize":[112,74],"spriteType":"SIMPLE","alphaCropped":true},
+    {"name":"signin_coin","textureSize":[180,181],"nodeSize":[145,97],"spriteType":"SIMPLE","alphaCropped":true},
+    {"name":"signin_claimed_v2","textureSize":[70,71],"nodeSize":[56,56],"spriteType":"SIMPLE","alphaCropped":true},
+    {"name":"signin_locked_v2","textureSize":[52,70],"nodeSize":[56,56],"spriteType":"SIMPLE","alphaCropped":true},
+    {"name":"signin_today_badge","textureSize":[180,42],"nodeSize":[170,68],"spriteType":"SIMPLE","alphaCropped":true},
+    {"name":"signin_glow","textureSize":[360,155],"nodeSize":[360,155],"spriteType":"SIMPLE"},
+    {"name":"signin_mask","textureSize":[2,2],"nodeSize":[1080,1920],"spriteType":"SIMPLE"}
+  ]
+}

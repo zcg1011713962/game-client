@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "0d3421f1-57a0-460b-8ba4-db4071d7864b",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 1200,
+  "height": 212,
+  "platformSettings": {},
+  "subMetas": {
+    "btn_deposit_gold_normal": {
+      "ver": "1.0.6",
+      "uuid": "9972044d-ee10-4434-bf76-5bc076625127",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "0d3421f1-57a0-460b-8ba4-db4071d7864b",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0.5,
+      "offsetY": 0,
+      "trimX": 2,
+      "trimY": 0,
+      "width": 1197,
+      "height": 212,
+      "rawWidth": 1200,
+      "rawHeight": 212,
+      "borderTop": 32,
+      "borderBottom": 32,
+      "borderLeft": 85,
+      "borderRight": 85,
+      "subMetas": {}
+    }
+  }
+}

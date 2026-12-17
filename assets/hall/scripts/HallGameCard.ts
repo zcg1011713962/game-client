@@ -25,6 +25,15 @@ export default class HallGameCard extends cc.Component {
     private data: HallGameCardData = null;
     private clickHandler: (data: HallGameCardData) => void = null;
 
+    public setDownloadStatus(text: string): void {
+        const overlay = this.node.getChildByName("DownloadOverlay");
+        if (!overlay) return;
+        overlay.active = !!text;
+        const status = overlay.getChildByName("StatusLabel");
+        const label = status && status.getComponent(cc.Label);
+        if (label) label.string = text;
+    }
+
     public init(data: HallGameCardData, clickHandler: (data: HallGameCardData) => void): void {
         this.data = data;
         this.clickHandler = clickHandler;
@@ -32,6 +41,7 @@ export default class HallGameCard extends cc.Component {
         this.setupLayout();
         this.refreshView();
         this.bindClick();
+        this.setDownloadStatus("");
     }
 
     private setupLayout(): void {
@@ -159,7 +169,7 @@ export default class HallGameCard extends cc.Component {
             return;
         }
 
-        if (this.data.id !== 2 && (!this.data.enabled || this.data.matchEnabled === false)) {
+        if (this.data.gameCode !== "royal_slots" && this.data.id !== 2 && (!this.data.enabled || this.data.matchEnabled === false)) {
             ToastManager.show("敬请期待");
             return;
         }

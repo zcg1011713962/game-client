@@ -1,5 +1,31 @@
 export default class Http {
 
+    static getAsync<T>(url: string, headers?: { [key: string]: string }): Promise<T> {
+        return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open("GET", url, true);
+            if (headers) {
+                for (const key in headers) xhr.setRequestHeader(key, headers[key]);
+            }
+            xhr.onreadystatechange = () => {
+                if (xhr.readyState !== 4) return;
+                if (xhr.status >= 200 && xhr.status < 300) {
+                    try {
+                        resolve(JSON.parse(xhr.responseText) as T);
+                    } catch (error) {
+                        reject(error);
+                    }
+                } else {
+                    reject(new Error(`HTTP ERROR : ${xhr.status}`));
+                }
+            };
+            xhr.onerror = () => reject(new Error("NETWORK ERROR"));
+            xhr.ontimeout = () => reject(new Error("REQUEST TIMEOUT"));
+            xhr.timeout = 10000;
+            xhr.send();
+        });
+    }
+
     static postAsync<T>(
     url: string,
     data?: any,

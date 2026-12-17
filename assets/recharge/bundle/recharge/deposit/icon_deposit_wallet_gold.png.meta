@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "21c7a116-5171-46a1-94b1-023d01321e32",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 192,
+  "height": 192,
+  "platformSettings": {},
+  "subMetas": {
+    "icon_deposit_wallet_gold": {
+      "ver": "1.0.6",
+      "uuid": "166d4651-ec67-4baf-8da2-6c2adb1e01cf",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "21c7a116-5171-46a1-94b1-023d01321e32",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": 0,
+      "offsetY": 0.5,
+      "trimX": 4,
+      "trimY": 12,
+      "width": 184,
+      "height": 167,
+      "rawWidth": 192,
+      "rawHeight": 192,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

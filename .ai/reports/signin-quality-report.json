@@ -1,0 +1,14 @@
+{
+  "staticChecks": {
+    "prefabValidation": "passed",
+    "encodingValidation": "passed",
+    "pngMetaDimensions": "passed",
+    "spriteReferenceIntegrity": "passed"
+  },
+  "visualChecks": {
+    "sameResolutionRuntimeComparison": "pending developer Cocos refresh and screenshot",
+    "ssim": "not run; no SSIM tool available",
+    "nineSliceStretch": "not applicable to current SIMPLE SpriteFrames"
+  },
+  "manualNextStep": "Refresh Cocos import cache and reopen SevenDaySignInPopup.prefab, then compare at 1080x1920."
+}

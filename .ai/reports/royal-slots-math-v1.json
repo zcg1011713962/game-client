@@ -1,0 +1,14 @@
+﻿{
+  "gameId": 1001,
+  "configVersion": 1,
+  "spins": 1000000,
+  "seed": 20261216,
+  "betCoins": 20,
+  "targetRtpBps": 9500,
+  "exactRtpBpsBeforeCap": 9524.6,
+  "simulatedRtpBpsAfterCap": 9540.17,
+  "winningSpinRateBps": 4053.13,
+  "maxObservedWinCoins": 2500,
+  "maxPayoutCoins": 1500000,
+  "withinTargetTolerance": true
+}

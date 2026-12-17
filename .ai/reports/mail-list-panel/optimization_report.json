@@ -1,0 +1,30 @@
+{
+  "sourceSize": [
+    841,
+    1870
+  ],
+  "cropRect": [
+    20,
+    70,
+    821,
+    1801
+  ],
+  "textureSize": [
+    801,
+    1731
+  ],
+  "nodeSizeBefore": [
+    450,
+    980
+  ],
+  "nodeSizeAfter": [
+    428.6,
+    907.16
+  ],
+  "method": "exact pixel crop with node-size compensation",
+  "estimatedTextureBytesBefore": 6290680,
+  "estimatedTextureBytesAfter": 5546124,
+  "estimatedMemorySavingFraction": 0.118359,
+  "pngBytesBefore": 1776213,
+  "pngBytesAfter": 1386011
+}

@@ -1,0 +1,27 @@
+{
+  "designReference": ".ai/prototypes/slots-mail-high-fi.png",
+  "designResolution": "1080x1920",
+  "sourcePolicy": "The high-fidelity image is a visual reference. Dynamic text must be recreated with Label; do not use the full image as a Sprite.",
+  "assets": [
+    {"name":"mail_panel_background","type":"panel","render":"SLICED","nodeSize":"930x1500","source":"assets/hall/bundle/hall/mail/mail_panel_background_v1.png","notes":"generated transparent base, preserve gold frame and burgundy center"},
+    {"name":"mail_header_crown","type":"decoration","render":"SIMPLE","nodeSize":"820x180","source":"assets/hall/bundle/hall/mail/mail_header_crown_ribbon_v1.png","notes":"no baked MAIL text"},
+    {"name":"mail_header_ribbon","type":"decoration","render":"SIMPLE or SLICED","nodeSize":"820x170","source":"new transparent extraction","notes":"no baked MAIL text"},
+    {"name":"mail_icon","type":"icon","render":"SIMPLE","nodeSize":"72x72","source":"existing email icon or new transparent extraction"},
+    {"name":"mail_close_button","type":"button","render":"SIMPLE","nodeSize":"72x72","source":"reuse common close button"},
+    {"name":"mail_tab_selected","type":"tab","render":"SLICED","nodeSize":"410x82","source":"assets/hall/bundle/hall/mail/mail_tab_selected_v1.png","notes":"no baked Inbox text"},
+    {"name":"mail_tab_normal","type":"tab","render":"SLICED","nodeSize":"410x82","source":"assets/hall/bundle/hall/mail/mail_tab_normal_v1.png","notes":"no baked System text"},
+    {"name":"mail_item_normal","type":"list background","render":"SLICED","nodeSize":"390x132","source":"assets/hall/bundle/hall/mail/mail_item_normal_v1.png"},
+    {"name":"mail_item_selected","type":"list background","render":"SLICED","nodeSize":"390x132","source":"assets/hall/bundle/hall/mail/mail_item_selected_v1.png"},
+    {"name":"mail_icon_read","type":"icon","render":"SIMPLE","nodeSize":"72x72","source":"existing mail_read.png"},
+    {"name":"mail_icon_unread","type":"icon","render":"SIMPLE","nodeSize":"72x72","source":"existing mail_unread.png"},
+    {"name":"mail_reward_icon","type":"icon","render":"SIMPLE","nodeSize":"48x48","source":"existing mail_reward.png"},
+    {"name":"mail_unread_red_dot","type":"icon","render":"SIMPLE","nodeSize":"18x18","source":"existing email_red_point.png or common red dot"},
+    {"name":"mail_detail_title_frame","type":"decoration","render":"SIMPLE or SLICED","nodeSize":"470x100","source":"new transparent extraction","notes":"no baked title"},
+    {"name":"mail_coin_reward_background","type":"reward card","render":"SLICED","nodeSize":"190x170","source":"assets/hall/bundle/hall/mail/mail_coin_reward_background_v1.png"},
+    {"name":"mail_coin_icon","type":"icon","render":"SIMPLE","nodeSize":"82x82","source":"existing coin asset or new transparent extraction"},
+    {"name":"mail_bottom_coin_decoration","type":"decoration","render":"SIMPLE","nodeSize":"220x140","source":"assets/hall/bundle/hall/mail/mail_bottom_coin_decoration_v1.png"},
+    {"name":"mail_bottom_gem_decoration","type":"decoration","render":"SIMPLE","nodeSize":"180x130","source":"assets/hall/bundle/hall/mail/mail_bottom_gem_decoration_v1.png"}
+  ],
+  "labels": ["MAIL","Inbox","System","title","time","body","Coins","amount","Claim","Claimed","Delete Read","Delete All","Claim All","No Mail","Loading","Network Error","Retry","Cancel","Confirm"],
+  "qualityGate": "All resources require alpha-bound, node-size, aspect-ratio, and visual validation before Prefab binding."
+}

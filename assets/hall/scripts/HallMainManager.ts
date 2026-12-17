@@ -3,6 +3,7 @@ import HallGameApi, { HallBannerConfig, HallGameEntryConfig } from "./HallGameAp
 import HallGameCard, { HallGameCardData } from "./HallGameCard";
 import ToastManager from "../../scripts/common/ToastManager";
 import I18n from "../../scripts/i18n/I18n";
+import RoyalSlotsLoader from "./RoyalSlotsLoader";
 
 const { ccclass } = cc._decorator;
 
@@ -28,6 +29,7 @@ export default class HallMainManager extends cc.Component {
     private bannerIndex = 0;
     private bannerFrames: cc.SpriteFrame[] = [];
     private bannerTimer: any = null;
+    private royalCard: HallGameCard = null;
     private taskPanelBaseX: number = null;
     private taskToggleInitialized = false;
 
@@ -155,6 +157,9 @@ export default class HallMainManager extends cc.Component {
 
     private refreshTaskArea(): void {
         this.bindTaskPanelToggle();
+        this.bindTouch("TaskArea/ExpandPanel/ActivityList/SignInItem", () => {
+            cc.systemEvent.emit("HALL_SIGN_IN_CLICK");
+        });
     }
 
     /** Synchronize the task panel and the collapsed/expanded arrow sprites. */
@@ -324,11 +329,13 @@ export default class HallMainManager extends cc.Component {
         }
 
         content.removeAllChildren();
+        this.royalCard = null;
         this.getVisibleGameCards().forEach(data => {
             const node = cc.instantiate(HallRes.instance.hallGameCardPrefab);
             node.parent = content;
             const comp = node.getComponent(HallGameCard) || node.addComponent(HallGameCard);
             comp.init(data, clickedData => this.enterGame(clickedData));
+            if (data.gameCode === "royal_slots") this.royalCard = comp;
         });
     }
 
@@ -366,6 +373,22 @@ export default class HallMainManager extends cc.Component {
     }
 
     private enterGame(game: HallGameCardData): void {
+        if (game && game.gameCode === "royal_slots" && game.enabled) {
+            const card = this.royalCard;
+            const loading = I18n.getLocale() === "zh-CN" ? "加载中…" : I18n.getLocale() === "ja-JP" ? "読込中…" : "Loading...";
+            const retry = I18n.getLocale() === "zh-CN" ? "点击重试" : I18n.getLocale() === "ja-JP" ? "再試行" : "Tap to retry";
+            if (card && cc.isValid(card.node)) card.setDownloadStatus(loading);
+            RoyalSlotsLoader.open((loaded, total) => {
+                if (card && cc.isValid(card.node)) {
+                    card.setDownloadStatus(total > 0 ? `${Math.floor(loaded * 100 / total)}%` : loading);
+                }
+            }).catch(error => {
+                cc.error("Royal Slots bundle load failed", error);
+                if (card && cc.isValid(card.node)) card.setDownloadStatus(retry);
+                ToastManager.show(I18n.t("toast.network"));
+            });
+            return;
+        }
         if (game && game.id === 2) {
             this.enterMatch(game);
             return;

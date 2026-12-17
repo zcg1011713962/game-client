@@ -1,0 +1,492 @@
+[
+  {
+    "name": "panel_deposit_background",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/panel_deposit_background_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/panel_deposit_background.png",
+    "sourceSize": [
+      941,
+      1672
+    ],
+    "cropRect": [
+      12,
+      14,
+      929,
+      1646
+    ],
+    "textureSize": [
+      917,
+      1632
+    ],
+    "nodeSize": [
+      1000,
+      1794
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/Background",
+    "estimatedTextureBytes": 5986176,
+    "pngFileBytes": 1590452,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "decor_deposit_header",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/decor_deposit_header_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/decor_deposit_header.png",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "cropRect": [
+      33,
+      0,
+      2141,
+      667
+    ],
+    "textureSize": [
+      960,
+      304
+    ],
+    "nodeSize": [
+      960,
+      303
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/Header/Decoration",
+    "estimatedTextureBytes": 1167360,
+    "pngFileBytes": 323748,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "card_deposit_amount_normal",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/card_deposit_amount_normal_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/card_deposit_amount_normal.png",
+    "sourceSize": [
+      1817,
+      866
+    ],
+    "cropRect": [
+      58,
+      120,
+      1756,
+      738
+    ],
+    "textureSize": [
+      580,
+      211
+    ],
+    "nodeSize": [
+      290,
+      120
+    ],
+    "spriteType": "SLICED",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/AmountSection/AmountGrid/*/Background",
+    "estimatedTextureBytes": 489520,
+    "pngFileBytes": 126059,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "card_deposit_amount_selected",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/card_deposit_amount_selected_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/card_deposit_amount_selected.png",
+    "sourceSize": [
+      1804,
+      872
+    ],
+    "cropRect": [
+      62,
+      68,
+      1742,
+      794
+    ],
+    "textureSize": [
+      580,
+      251
+    ],
+    "nodeSize": [
+      290,
+      120
+    ],
+    "spriteType": "SLICED",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/AmountSection/AmountGrid/*/SelectedBackground",
+    "estimatedTextureBytes": 582320,
+    "pngFileBytes": 166670,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "btn_deposit_gold_normal",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/btn_deposit_gold_normal_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/btn_deposit_gold_normal.png",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "cropRect": [
+      11,
+      168,
+      2159,
+      548
+    ],
+    "textureSize": [
+      1200,
+      212
+    ],
+    "nodeSize": [
+      920,
+      110
+    ],
+    "spriteType": "SLICED",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/CreateOrderButton/Background",
+    "estimatedTextureBytes": 1017600,
+    "pngFileBytes": 277396,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "btn_deposit_purple_normal",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/btn_deposit_purple_normal_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/btn_deposit_purple_normal.png",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "cropRect": [
+      21,
+      176,
+      2149,
+      547
+    ],
+    "textureSize": [
+      1200,
+      209
+    ],
+    "nodeSize": [
+      920,
+      105
+    ],
+    "spriteType": "SLICED",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/HistoryButton/Background",
+    "estimatedTextureBytes": 1003200,
+    "pngFileBytes": 277622,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "bar_deposit_info",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/bar_deposit_info_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/bar_deposit_info.png",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "cropRect": [
+      17,
+      197,
+      2155,
+      519
+    ],
+    "textureSize": [
+      1200,
+      181
+    ],
+    "nodeSize": [
+      940,
+      125
+    ],
+    "spriteType": "SLICED",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/OrderSummary/Background",
+    "estimatedTextureBytes": 868800,
+    "pngFileBytes": 229897,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "frame_deposit_qr",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/frame_deposit_qr_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/frame_deposit_qr.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "cropRect": [
+      37,
+      39,
+      1213,
+      1220
+    ],
+    "textureSize": [
+      500,
+      502
+    ],
+    "nodeSize": [
+      340,
+      340
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/PaymentSection/QRFrame/Background",
+    "estimatedTextureBytes": 1004000,
+    "pngFileBytes": 240346,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "card_deposit_address",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/card_deposit_address_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/card_deposit_address.png",
+    "sourceSize": [
+      1635,
+      962
+    ],
+    "cropRect": [
+      11,
+      35,
+      1622,
+      920
+    ],
+    "textureSize": [
+      800,
+      439
+    ],
+    "nodeSize": [
+      565,
+      330
+    ],
+    "spriteType": "SLICED",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/PaymentSection/AddressCard/Background",
+    "estimatedTextureBytes": 1404800,
+    "pngFileBytes": 324239,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "icon_deposit_warning",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/icon_deposit_warning_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/icon_deposit_warning.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "cropRect": [
+      100,
+      129,
+      1151,
+      1092
+    ],
+    "textureSize": [
+      144,
+      132
+    ],
+    "nodeSize": [
+      72,
+      72
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/Notice/Icon",
+    "estimatedTextureBytes": 76032,
+    "pngFileBytes": 28117,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "icon_deposit_copy",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/icon_deposit_copy_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/icon_deposit_copy.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "cropRect": [
+      188,
+      210,
+      1049,
+      1027
+    ],
+    "textureSize": [
+      104,
+      99
+    ],
+    "nodeSize": [
+      52,
+      52
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/PaymentSection/AddressCard/CopyAddressButton/Icon",
+    "estimatedTextureBytes": 41184,
+    "pngFileBytes": 13330,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "icon_deposit_history",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/icon_deposit_history_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/icon_deposit_history.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "cropRect": [
+      167,
+      134,
+      1085,
+      1112
+    ],
+    "textureSize": [
+      116,
+      124
+    ],
+    "nodeSize": [
+      58,
+      58
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/HistoryButton/Icon",
+    "estimatedTextureBytes": 57536,
+    "pngFileBytes": 28094,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "icon_deposit_selected",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/icon_deposit_selected_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/icon_deposit_selected.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "cropRect": [
+      137,
+      124,
+      1091,
+      1110
+    ],
+    "textureSize": [
+      104,
+      107
+    ],
+    "nodeSize": [
+      52,
+      52
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/AmountSection/AmountGrid/*/SelectedIcon",
+    "estimatedTextureBytes": 44512,
+    "pngFileBytes": 22176,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  },
+  {
+    "name": "icon_deposit_wait",
+    "sourcePath": ".ai/prototypes/deposit-assets/source/icon_deposit_wait_source.png",
+    "outputPath": "assets/recharge/bundle/recharge/deposit/icon_deposit_wait.png",
+    "sourceSize": [
+      1254,
+      1254
+    ],
+    "cropRect": [
+      215,
+      54,
+      1027,
+      1137
+    ],
+    "textureSize": [
+      220,
+      293
+    ],
+    "nodeSize": [
+      110,
+      110
+    ],
+    "spriteType": "SIMPLE",
+    "sizeMode": "CUSTOM",
+    "nodeScale": 1,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "prefabNode": "Panel/PaymentSection/QRFrame/WaitingImage",
+    "estimatedTextureBytes": 257840,
+    "pngFileBytes": 105752,
+    "sourceMethod": "generated_no_text_from_style_reference",
+    "qualityResult": "pending_cocos_preview"
+  }
+]

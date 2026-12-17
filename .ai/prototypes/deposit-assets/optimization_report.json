@@ -1,0 +1,175 @@
+{
+  "method": "alpha_crop_then_aspect_preserving_downsample",
+  "candidateCount": 14,
+  "assets": [
+    {
+      "name": "panel_deposit_background",
+      "sourceSize": [
+        941,
+        1672
+      ],
+      "textureSize": [
+        917,
+        1632
+      ],
+      "estimatedTextureBytes": 5986176
+    },
+    {
+      "name": "decor_deposit_header",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "textureSize": [
+        960,
+        304
+      ],
+      "estimatedTextureBytes": 1167360
+    },
+    {
+      "name": "card_deposit_amount_normal",
+      "sourceSize": [
+        1817,
+        866
+      ],
+      "textureSize": [
+        580,
+        211
+      ],
+      "estimatedTextureBytes": 489520
+    },
+    {
+      "name": "card_deposit_amount_selected",
+      "sourceSize": [
+        1804,
+        872
+      ],
+      "textureSize": [
+        580,
+        251
+      ],
+      "estimatedTextureBytes": 582320
+    },
+    {
+      "name": "btn_deposit_gold_normal",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "textureSize": [
+        1200,
+        212
+      ],
+      "estimatedTextureBytes": 1017600
+    },
+    {
+      "name": "btn_deposit_purple_normal",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "textureSize": [
+        1200,
+        209
+      ],
+      "estimatedTextureBytes": 1003200
+    },
+    {
+      "name": "bar_deposit_info",
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "textureSize": [
+        1200,
+        181
+      ],
+      "estimatedTextureBytes": 868800
+    },
+    {
+      "name": "frame_deposit_qr",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "textureSize": [
+        500,
+        502
+      ],
+      "estimatedTextureBytes": 1004000
+    },
+    {
+      "name": "card_deposit_address",
+      "sourceSize": [
+        1635,
+        962
+      ],
+      "textureSize": [
+        800,
+        439
+      ],
+      "estimatedTextureBytes": 1404800
+    },
+    {
+      "name": "icon_deposit_warning",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "textureSize": [
+        144,
+        132
+      ],
+      "estimatedTextureBytes": 76032
+    },
+    {
+      "name": "icon_deposit_copy",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "textureSize": [
+        104,
+        99
+      ],
+      "estimatedTextureBytes": 41184
+    },
+    {
+      "name": "icon_deposit_history",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "textureSize": [
+        116,
+        124
+      ],
+      "estimatedTextureBytes": 57536
+    },
+    {
+      "name": "icon_deposit_selected",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "textureSize": [
+        104,
+        107
+      ],
+      "estimatedTextureBytes": 44512
+    },
+    {
+      "name": "icon_deposit_wait",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "textureSize": [
+        220,
+        293
+      ],
+      "estimatedTextureBytes": 257840
+    }
+  ],
+  "nineSlice": "pending_editor_stretch_check"
+}

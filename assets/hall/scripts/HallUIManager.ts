@@ -2,13 +2,15 @@ import HallRes from "./HallRes";
 import WsClient from "../../scripts/net/WsClient";
 import UserData from "../../scripts/login/entity/UserData";
 import Config from "../../scripts/config/Config";
-import ShopRes from "../../recharge/scripts/ShopRes";
-import Http from "../../scripts/util/Http";
-import { ServerMsg } from "../../scripts/login/entity/ServerMsg";
+import RechargeRes from "../../recharge/scripts/RechargeRes";
 import ToastManager from "../../scripts/common/ToastManager";
 import HallTopBar from "./top/HallTopBar";
 import UIZOrder from "../../scripts/common/ui/UIZOrder";
 import HallMainManager from "./HallMainManager";
+import SevenDaySignInPopup from "./SevenDaySignInPopup";
+import { MailPopup } from "./mail/MailPopup";
+import DepositPopup from "../../recharge/scripts/DepositPopup";
+import WithdrawPopup from "../../recharge/scripts/WithdrawPopup";
 
 const {ccclass} = cc._decorator;
 
@@ -20,8 +22,14 @@ export default class HallUIManager extends cc.Component {
     private bottomBar!: cc.Node;
     private hallMain!: cc.Node;
     public canvas!: cc.Node;
-    private rechargeNode: cc.Node | null = null;
-    private rechargeLoading: boolean = false;
+    private depositPopupNode: cc.Node | null = null;
+    private depositLoading: boolean = false;
+    private withdrawPopupNode: cc.Node | null = null;
+    private withdrawLoading: boolean = false;
+    private signInPopupNode: cc.Node | null = null;
+    private signInLoading: boolean = false;
+    private mailPopupNode: cc.Node | null = null;
+    private mailLoading: boolean = false;
     private destroyed: boolean = false;
     private isPlayingBgm: boolean = false;
     private static _instance: HallUIManager = null;
@@ -31,6 +39,7 @@ export default class HallUIManager extends cc.Component {
     }
 
     async onLoad() {
+        cc.debug.setDisplayStats(false);
         this.canvas = this.node;
         this.topBar = this.node.getChildByName("TopBar");
         this.hallMain = this.node.getChildByName("HallMain");
@@ -42,6 +51,7 @@ export default class HallUIManager extends cc.Component {
         this.initBottomBar();
         // 保存单例引用
         HallUIManager._instance = this;
+        cc.systemEvent.on("HALL_SIGN_IN_CLICK", this.showSevenDaySignIn, this);
         this.init();
     }
 
@@ -202,30 +212,60 @@ export default class HallUIManager extends cc.Component {
 
     }
     */
-    public async showShop(){
+    public async showDepositPopup(): Promise<void> {
         const isAlive = () => !this.destroyed && cc.isValid(this.node, true) && cc.isValid(this.canvas, true);
-        if (!isAlive() || this.rechargeLoading) return;
-        if (cc.isValid(this.rechargeNode, true)) {
-            this.rechargeNode.active = true;
-            this.rechargeNode.setSiblingIndex(this.canvas.childrenCount - 1);
+        if (!isAlive() || this.depositLoading) return;
+        if (cc.isValid(this.depositPopupNode, true)) {
+            this.depositPopupNode.active = true;
+            this.depositPopupNode.setSiblingIndex(this.canvas.childrenCount - 1);
             return;
         }
 
-        this.rechargeLoading = true;
+        this.depositLoading = true;
         try {
-            const prefab = await ShopRes.instance.loadRechargePrefab();
+            const prefab = await RechargeRes.instance.loadDepositPrefab();
             if (!isAlive()) return;
-            this.rechargeNode = cc.instantiate(prefab);
-            this.rechargeNode.zIndex = UIZOrder.POPUP;
-            this.canvas.addChild(this.rechargeNode);
-            this.rechargeNode.setPosition(0, 0);
+            const popup = cc.instantiate(prefab);
+            popup.zIndex = UIZOrder.POPUP;
+            this.canvas.addChild(popup);
+            popup.setPosition(0, 0);
+            this.depositPopupNode = popup;
+            popup.addComponent(DepositPopup);
         } catch (error) {
             if (isAlive()) {
-                cc.error("充值界面加载失败", error);
+                cc.error("Load DepositPopup failed", error);
                 ToastManager.show("充值界面加载失败，请重试");
             }
         } finally {
-            this.rechargeLoading = false;
+            this.depositLoading = false;
+        }
+    }
+
+    public async showWithdrawPopup(): Promise<void> {
+        const isAlive = () => !this.destroyed && cc.isValid(this.node, true) && cc.isValid(this.canvas, true);
+        if (!isAlive() || this.withdrawLoading) return;
+        if (cc.isValid(this.withdrawPopupNode, true)) {
+            this.withdrawPopupNode.active = true;
+            this.withdrawPopupNode.setSiblingIndex(this.canvas.childrenCount - 1);
+            return;
+        }
+        this.withdrawLoading = true;
+        try {
+            const prefab = await RechargeRes.instance.loadWithdrawPrefab();
+            if (!isAlive()) return;
+            const popup = cc.instantiate(prefab);
+            popup.zIndex = UIZOrder.POPUP;
+            this.canvas.addChild(popup);
+            popup.setPosition(0, 0);
+            this.withdrawPopupNode = popup;
+            popup.addComponent(WithdrawPopup);
+        } catch (error) {
+            if (isAlive()) {
+                cc.error("Load WithdrawPopup failed", error);
+                ToastManager.show("Withdrawal screen failed to load");
+            }
+        } finally {
+            this.withdrawLoading = false;
         }
     }
 
@@ -273,45 +313,6 @@ export default class HallUIManager extends cc.Component {
 
     }
     */
-    public buyProduct(productId: number) {
-
-    const token = UserData.get()?.token || "";
-
-    Http.post<ServerMsg<any>>(
-        `${Config.API_URL}/shop/buy`,
-        { productId: productId },
-        (err, res) => {
-            if (err) {
-                console.error(err);
-                ToastManager.show("请检查网络");
-                return;
-            }
-
-            if (!res) {
-                ToastManager.show("服务器异常");
-                return;
-            }
-
-            if (res.code !== 0) {
-                ToastManager.show(res.msg || "购买失败");
-                return;
-            }
-
-            const data = res.data;
-            UserData.updateGold(data.gold);
-            ToastManager.show("购买成功", true);
-
-            try{
-                this.refreshHallTopBar();
-                this.refreshShopTopBar();
-            }catch(e){
-                console.error(e);
-            }
-        },
-        { token }  
-    );
-    }
-
     public refreshHallTopBar(){
         if(this.topBar && this.topBar.getChildByName("TopBar")){
             const hallTopBar = this.topBar.getChildByName("TopBar").getComponent(HallTopBar);
@@ -399,12 +400,66 @@ export default class HallUIManager extends cc.Component {
         }
 
         this.destroyed = true;
+        cc.systemEvent.off("HALL_SIGN_IN_CLICK", this.showSevenDaySignIn, this);
 
         cc.audioEngine.stopMusic();
 
         this.isPlayingBgm = false;
 
         console.log("hall onDestroy");
+    }
+
+    private async showSevenDaySignIn(): Promise<void> {
+        if (this.destroyed || this.signInLoading) return;
+        if (this.signInPopupNode && cc.isValid(this.signInPopupNode, true)) {
+            this.signInPopupNode.active = true;
+            this.signInPopupNode.setSiblingIndex(this.canvas.childrenCount - 1);
+            return;
+        }
+        this.signInLoading = true;
+        try {
+            const prefab = await HallRes.instance.loadPrefab("prefabs/activity/SevenDaySignInPopup");
+            if (this.destroyed || !cc.isValid(this.canvas, true)) return;
+            this.signInPopupNode = cc.instantiate(prefab);
+            this.signInPopupNode.parent = this.canvas;
+            this.signInPopupNode.zIndex = UIZOrder.POPUP;
+            this.signInPopupNode.setPosition(0, 0);
+            const popup = this.signInPopupNode.getComponent(SevenDaySignInPopup) ||
+                this.signInPopupNode.addComponent(SevenDaySignInPopup);
+            await popup.show(1001);
+        } catch (error) {
+            cc.error("Load seven-day sign-in popup failed", error);
+            ToastManager.show("Failed to load sign-in popup");
+        } finally {
+            this.signInLoading = false;
+        }
+    }
+
+    public async showMail(): Promise<void> {
+        if (this.destroyed || this.mailLoading) return;
+        if (this.mailPopupNode && cc.isValid(this.mailPopupNode, true)) {
+            this.mailPopupNode.active = true;
+            this.mailPopupNode.setSiblingIndex(this.canvas.childrenCount - 1);
+            return;
+        }
+
+        this.mailLoading = true;
+        try {
+            const prefab = await HallRes.instance.loadPrefab("prefabs/mail/MailPopup");
+            if (this.destroyed || !cc.isValid(this.canvas, true)) return;
+            this.mailPopupNode = cc.instantiate(prefab);
+            this.mailPopupNode.parent = this.canvas;
+            this.mailPopupNode.zIndex = UIZOrder.POPUP;
+            this.mailPopupNode.setPosition(0, 0);
+            if (!this.mailPopupNode.getComponent(MailPopup)) {
+                this.mailPopupNode.addComponent(MailPopup);
+            }
+        } catch (error) {
+            cc.error("Load mail popup failed", error);
+            ToastManager.show("Failed to load mail popup");
+        } finally {
+            this.mailLoading = false;
+        }
     }
 
 

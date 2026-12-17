@@ -27,6 +27,16 @@ const DICT: { [key: string]: { [key in Locale]?: string } } = {
     "toast.serverError": { "zh-CN": "服务器异常", "en-US": "Server error", "ja-JP": "サーバーエラー" },
     "toast.buySuccess": { "zh-CN": "购买成功", "en-US": "Purchase successful", "ja-JP": "購入しました" },
     "toast.buyFailed": { "zh-CN": "购买失败", "en-US": "Purchase failed", "ja-JP": "購入に失敗しました" },
+    "mail.inbox": { "zh-CN": "收件箱", "en-US": "Inbox", "ja-JP": "受信箱" },
+    "mail.system": { "zh-CN": "系统", "en-US": "System", "ja-JP": "システム" },
+    "mail.claim": { "zh-CN": "领取", "en-US": "Claim", "ja-JP": "受け取る" },
+    "mail.claimAll": { "zh-CN": "全部领取", "en-US": "Claim All", "ja-JP": "すべて受け取る" },
+    "mail.deleteRead": { "zh-CN": "删除已读", "en-US": "Delete Read", "ja-JP": "既読を削除" },
+    "mail.deleteAll": { "zh-CN": "删除全部", "en-US": "Delete All", "ja-JP": "すべて削除" },
+    "mail.claimedStatus": { "zh-CN": "已领取", "en-US": "Claimed", "ja-JP": "受取済み" },
+    "mail.claimed": { "zh-CN": "领取成功", "en-US": "Reward claimed", "ja-JP": "受け取りました" },
+    "mail.loadFailed": { "zh-CN": "邮件加载失败", "en-US": "Failed to load mail", "ja-JP": "メールを読み込めません" },
+    "mail.actionFailed": { "zh-CN": "邮件操作失败", "en-US": "Mail action failed", "ja-JP": "メール操作に失敗しました" },
 };
 
 export default class I18n {

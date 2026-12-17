@@ -1,0 +1,13 @@
+{
+  "result": "candidate_assets_ready",
+  "sourceReference": ".ai/prototypes/slots-deposit-high-fi.png",
+  "masterIsFlat": true,
+  "pixelEqualToMaster": false,
+  "visualValidation": "pending_cocos_preview",
+  "notes": [
+    "Generated independently from the approved style reference; not a lossless slice of the flat mockup.",
+    "No text is baked into the six exported assets.",
+    "Panel and header are SIMPLE; card display ratios and button SLICED insets need Cocos preview confirmation.",
+    "The comparison image is a composition and scale precheck, not a final UI render or pixel diff."
+  ]
+}

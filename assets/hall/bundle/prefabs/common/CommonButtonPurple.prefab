@@ -27,13 +27,13 @@
         "__id__": 7
       },
       {
-        "__id__": 14
+        "__id__": 15
       }
     ],
     "_active": true,
     "_components": [],
     "_prefab": {
-      "__id__": 16
+      "__id__": 17
     },
     "_opacity": 255,
     "_color": {
@@ -110,7 +110,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 240,
-      "height": 66
+      "height": 80
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -165,7 +165,7 @@
       "__uuid__": "b495c338-23f0-41df-9bee-0bcb9fccbf98"
     },
     "_type": 0,
-    "_sizeMode": 1,
+    "_sizeMode": 0,
     "_fillType": 0,
     "_fillCenter": {
       "__type__": "cc.Vec2",
@@ -186,7 +186,7 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "30uSdUzlhKXZGwhgvEdVwn",
+    "fileId": "7fZpIiBi1LzZA3LYYKiowz",
     "sync": false
   },
   {
@@ -257,7 +257,7 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "40emRbFRtEaanJYt4XuK05",
+    "fileId": "c3vN1ReNhJKq2Rmc8CapDD",
     "sync": false
   },
   {
@@ -272,13 +272,13 @@
         "__id__": 8
       },
       {
-        "__id__": 10
+        "__id__": 11
       }
     ],
     "_active": true,
     "_components": [],
     "_prefab": {
-      "__id__": 13
+      "__id__": 14
     },
     "_opacity": 255,
     "_color": {
@@ -336,9 +336,13 @@
     },
     "_children": [],
     "_active": true,
-    "_components": [],
+    "_components": [
+      {
+        "__id__": 9
+      }
+    ],
     "_prefab": {
-      "__id__": 9
+      "__id__": 10
     },
     "_opacity": 255,
     "_color": {
@@ -363,7 +367,7 @@
       "ctor": "Float64Array",
       "array": [
         -57,
-        0,
+        3,
         0,
         0,
         0,
@@ -388,6 +392,38 @@
     "_id": ""
   },
   {
+    "__type__": "cc.Sprite",
+    "_name": "",
+    "_objFlags": 0,
+    "node": {
+      "__id__": 8
+    },
+    "_enabled": true,
+    "_materials": [
+      {
+        "__uuid__": "eca5d2f2-8ef6-41c2-bbe6-f9c79d09c432"
+      }
+    ],
+    "_srcBlendFactor": 770,
+    "_dstBlendFactor": 771,
+    "_spriteFrame": {
+      "__uuid__": "eefcf8d2-a1d7-4ad3-8229-db68fa7c5af9"
+    },
+    "_type": 0,
+    "_sizeMode": 0,
+    "_fillType": 0,
+    "_fillCenter": {
+      "__type__": "cc.Vec2",
+      "x": 0,
+      "y": 0
+    },
+    "_fillStart": 0,
+    "_fillRange": 0,
+    "_isTrimmedMode": true,
+    "_atlas": null,
+    "_id": ""
+  },
+  {
     "__type__": "cc.PrefabInfo",
     "root": {
       "__id__": 1
@@ -395,7 +431,7 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "9dAH+qxmtHponujjHBrLtx",
+    "fileId": "a3XWQ4CHxHnKRbqxVpnOzI",
     "sync": false
   },
   {
@@ -409,24 +445,24 @@
     "_active": true,
     "_components": [
       {
-        "__id__": 11
+        "__id__": 12
       }
     ],
     "_prefab": {
-      "__id__": 12
+      "__id__": 13
     },
     "_opacity": 255,
     "_color": {
       "__type__": "cc.Color",
       "r": 255,
-      "g": 255,
+      "g": 242,
       "b": 255,
       "a": 255
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 0,
-      "height": 50.4
+      "width": 86.72,
+      "height": 37.8
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -467,7 +503,7 @@
     "_name": "",
     "_objFlags": 0,
     "node": {
-      "__id__": 10
+      "__id__": 11
     },
     "_enabled": true,
     "_materials": [
@@ -477,10 +513,10 @@
     ],
     "_srcBlendFactor": 770,
     "_dstBlendFactor": 771,
-    "_string": "",
-    "_N$string": "",
-    "_fontSize": 40,
-    "_lineHeight": 40,
+    "_string": "Delete",
+    "_N$string": "Delete",
+    "_fontSize": 30,
+    "_lineHeight": 30,
     "_enableWrapText": true,
     "_N$file": null,
     "_isSystemFontUsed": true,
@@ -503,7 +539,7 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "abdBSSFXlHwL8KdjP9h7sn",
+    "fileId": "d0IpX6OztOmLDG0E3MDZV3",
     "sync": false
   },
   {
@@ -514,7 +550,7 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "45w2f2eGZFr7GSDVfXBm5B",
+    "fileId": "37nAcXUg5OOK2mJ+Xm2I5X",
     "sync": false
   },
   {
@@ -528,7 +564,7 @@
     "_active": false,
     "_components": [],
     "_prefab": {
-      "__id__": 15
+      "__id__": 16
     },
     "_opacity": 255,
     "_color": {
@@ -585,7 +621,7 @@
     "asset": {
       "__id__": 0
     },
-    "fileId": "2arqjWqdZFsZ0nsvtKLSu1",
+    "fileId": "caxBSyI0xG66uPv5VQ0gfk",
     "sync": false
   },
   {

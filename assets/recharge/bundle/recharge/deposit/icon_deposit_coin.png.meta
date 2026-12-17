@@ -1,0 +1,38 @@
+{
+  "ver": "2.3.7",
+  "uuid": "ad0cc3f6-3c9b-40c8-9697-ea16bc33c365",
+  "importer": "texture",
+  "type": "sprite",
+  "wrapMode": "clamp",
+  "filterMode": "bilinear",
+  "premultiplyAlpha": false,
+  "genMipmaps": false,
+  "packable": true,
+  "width": 224,
+  "height": 190,
+  "platformSettings": {},
+  "subMetas": {
+    "icon_deposit_coin": {
+      "ver": "1.0.6",
+      "uuid": "9af6218f-6110-47fe-8dbd-a4ee9cb13123",
+      "importer": "sprite-frame",
+      "rawTextureUuid": "ad0cc3f6-3c9b-40c8-9697-ea16bc33c365",
+      "trimType": "auto",
+      "trimThreshold": 1,
+      "rotated": false,
+      "offsetX": -4.5,
+      "offsetY": 4,
+      "trimX": 25,
+      "trimY": 14,
+      "width": 165,
+      "height": 154,
+      "rawWidth": 224,
+      "rawHeight": 190,
+      "borderTop": 0,
+      "borderBottom": 0,
+      "borderLeft": 0,
+      "borderRight": 0,
+      "subMetas": {}
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "retainedCropPixelsExact": true,
+  "discardedOpaquePixels": 0,
+  "discardedAlphaMassFraction": 3.873e-05,
+  "expectedVisualChange": "none at the compensated node size; discarded edge specks only",
+  "cocosRuntimeVerified": false,
+  "comparisonImage": "comparison.png",
+  "diffImage": "diff.png"
+}

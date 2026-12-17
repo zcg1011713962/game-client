@@ -8,6 +8,7 @@ interface EnvConfig {
     wsProtocol: string;
     host: string;
     apiPort: number;
+    slotsApiPort: number;
     wsPort: number;
 }
 
@@ -23,6 +24,7 @@ export default class Config {
             wsProtocol: "ws",
             host: "192.168.5.198",
             apiPort: 18080,
+            slotsApiPort: 18081,
             wsPort: 19001,
         },
         [AppEnv.Prod]: {
@@ -30,6 +32,7 @@ export default class Config {
             wsProtocol: "ws",
             host: "47.120.62.233",
             apiPort: 18080,
+            slotsApiPort: 18081,
             wsPort: 19001,
         },
     };
@@ -60,6 +63,10 @@ export default class Config {
 
     public static get API_URL(): string {
         return `${this.PROTOCOL}://${this.HOST}:${this.API_PORT}${this.API_PATH}`;
+    }
+
+    public static get SLOTS_API_URL(): string {
+        return `${this.PROTOCOL}://${this.HOST}:${this.env.slotsApiPort}${this.API_PATH}`;
     }
 
     public static get WS_URL(): string {
